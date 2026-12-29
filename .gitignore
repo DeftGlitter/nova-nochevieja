@@ -1,0 +1,10 @@
+dl/
+out/
+.gradle/
+build/
+local.properties
+*.jks
+app/libs/
+app/src/main/assets/voz/
+app/src/main/jniLibs/
+.kotlin/

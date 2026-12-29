@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+android {
+    namespace 'es.nova.nochevieja'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'es.nova.nochevieja'
+        minSdk 28
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        ndk { abiFilters project.findProperty('abi') ?: 'arm64-v8a' }
+    }
+    signingConfigs {
+        casa {
+            storeFile rootProject.file('nova.jks')
+            storePassword 'nochevieja'
+            keyAlias 'nova'
+            keyPassword 'nochevieja'
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.casa; minifyEnabled false } }
+    // Los .so se extraen al instalar: llama-server se ejecuta como proceso desde esa carpeta
+    packaging {
+        jniLibs { useLegacyPackaging true; keepDebugSymbols += ['**/*.so']; excludes += ['**/libsherpa-onnx-c-api.so', '**/libsherpa-onnx-cxx-api.so'] }
+    }
+    androidResources { noCompress 'onnx' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+}
+dependencies { implementation files('libs/sherpa.aar') }
