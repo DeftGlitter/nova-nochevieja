@@ -1,0 +1,2 @@
+519a5ef5cc3f03b3be9f09d0584b2a57cf25ccd4cc83781a497d9fe2b1fa7f4e  NOVA-Nochevieja-1.1.1.apk
+aba15324560c0968d5ada5160ed707b6874bbd28aaecc29b889e581828e67f63  NOVA-emulador-x86_64-1.1.1.apk
