@@ -29,7 +29,7 @@ class Voice(private val ctx: Context, private val emit: (String, Int, String) ->
         ctx.assets,
         OfflineTtsConfig(model = OfflineTtsModelConfig(
             vits = OfflineTtsVitsModelConfig(model = "voz/voz.onnx", tokens = "voz/tokens.txt", dataDir = espeak().path),
-            numThreads = 2)),
+            numThreads = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4))),
     ).also { tts = it }
 
     /** espeak-ng necesita sus datos como archivos normales; se copian una vez. */

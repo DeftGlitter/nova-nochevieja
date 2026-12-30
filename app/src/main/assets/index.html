@@ -13,14 +13,15 @@ button{min-height:46px;border:0;border-radius:10px;background:var(--rose);paddin
 button:active{transform:translateY(1px)}button:disabled{opacity:.5}
 :focus-visible{outline:3px solid var(--grape);outline-offset:2px}
 [hidden]{display:none!important}
-header{display:flex;align-items:center;gap:8px;padding:8px 16px 0;position:relative;z-index:2}
+header>*+*{margin-left:8px}
+header{display:flex;align-items:center;padding:8px 16px 0;position:relative;z-index:2}
 h1{font:400 26px/1 Limelight,Georgia,serif;margin:0;flex:1}
 header button{padding:8px 12px;background:none}
 #slot{width:44px;height:44px;display:grid;place-items:center}
 #snd{width:44px;height:44px;padding:0;display:grid;place-items:center}
 #snd svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #stage{flex:1 1 0;min-height:110px;position:relative;margin-top:-20px}
-#nova{position:absolute;inset:0;width:100%;height:100%;display:block}
+#nova{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
 footer{background:var(--deep);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));position:relative}
 footer>*{max-width:640px;margin-inline:auto}
 #cap{font-size:20px;line-height:1.32;min-height:5.3em;max-height:33vh;overflow:auto;margin-top:0;margin-bottom:10px}
@@ -31,14 +32,15 @@ footer>*{max-width:640px;margin-inline:auto}
 #teams small{display:block;font-size:14px;font-weight:500}
 #teams [aria-pressed=true]{color:var(--deep);font-weight:700;background:var(--cream)}
 #teams #tB[aria-pressed=true]{background:var(--grape)}
-form.say{display:flex;gap:8px;margin-bottom:8px}
+form.say>*+*{margin-left:8px}
+form.say{display:flex;margin-bottom:8px}
 input:not([type=range]),select{width:100%;min-height:48px;border:2px solid var(--rose);border-radius:10px;background:var(--wine);padding:8px 12px;font-size:17px}
 input::placeholder{color:var(--dim);opacity:1}
 .say button{flex:none;background:var(--cream);color:var(--deep)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .go{background:var(--red);color:#fff;width:100%}
 #ini{min-height:56px;font-size:20px}
-dialog{border:0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));margin:auto auto 0;width:100%;max-width:640px;max-height:88%;overflow:auto;background:var(--cream);color:var(--deep);border-radius:18px 18px 0 0}
+dialog{position:fixed;top:0;right:0;bottom:0;left:0;height:-webkit-fit-content;height:fit-content;border:0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));margin:auto auto 0;width:100%;max-width:640px;max-height:88%;overflow:auto;background:var(--cream);color:var(--deep);border-radius:18px 18px 0 0}
 dialog::backdrop{background:#1a020ab8}
 dialog h2{font:400 26px/1.1 Limelight,Georgia,serif;margin:0 0 12px}
 dialog h3{margin:18px 0 6px;font-size:17px}
@@ -47,13 +49,14 @@ dialog button{background:#ead2b4}dialog .go{background:#c4163a}
 dialog input:not([type=range]),dialog select{background:#fff;border-color:#b98a7c}
 #who{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;padding:0;margin:0 0 12px}
 #who label{position:relative;display:grid;place-items:center;text-align:center;min-height:64px;border-radius:10px;background:#ead2b4;font-weight:700;cursor:pointer}
-#who input{position:absolute;opacity:0;inset:0;min-height:0;height:100%}
+#who input{position:absolute;opacity:0;top:0;left:0;min-height:0;height:100%}
 #who span{display:grid;place-items:center;width:100%;min-height:64px;border-radius:10px;padding:8px}
 #who :checked+span{background:var(--deep);color:var(--cream)}
 #who :focus-visible+span{outline:3px solid #c4163a}
 #code{font-size:32px!important;letter-spacing:.4em;text-align:center;margin-bottom:12px}
 #clues{list-style:none;padding:0;margin:0 0 12px}
-#clues li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #cfae92}
+#clues button{margin-left:10px}
+#clues li{display:flex;align-items:center;padding:10px 0;border-top:1px solid #cfae92}
 #clues span{flex:1}#clues .no{color:#7d5148}
 #keys{columns:2;padding:0;margin:0 0 12px;list-style:none;font-weight:700}
 input[type=range]{width:100%;height:44px;accent-color:#c4163a}
@@ -119,7 +122,7 @@ input[type=range]{width:100%;height:44px;accent-color:#c4163a}
 <div id="post" hidden><button id="bells" class="go">Dar las campanadas</button></div>
 </footer>
 <dialog id="dA" aria-labelledby="hA"><h2 id="hA">Acusación formal</h2><p id="accT"></p>
-<form id="fA"><fieldset id="who" aria-label="Sospechoso"></fieldset><input id="code" aria-label="Código de cuatro cifras" placeholder="0000" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required><button class="go">Acusar</button></form><button class="end" data-x>Volver</button></dialog>
+<form id="fA"><div id="who" role="radiogroup" aria-label="Sospechoso"></div><input id="code" aria-label="Código de cuatro cifras" placeholder="0000" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required><button class="go">Acusar</button></form><button class="end" data-x>Volver</button></dialog>
 <dialog id="dP" aria-labelledby="hP"><h2 id="hP">Pistas</h2><p>A las 23:55 se cortó la música y desaparecieron las 12 uvas. La botella de reserva apareció vacía, junto a un vaso manchado de carmín y un ticket de taxi.</p><p><b>Sospechosos:</b> <span id="sus"></span>.</p><ul id="clues"></ul><button class="end" data-x>Volver</button></dialog>
 <dialog id="dH" aria-labelledby="hH"><h2 id="hH">Panel del anfitrión</h2>
 <div id="gate"><p>Contiene las claves de las rondas. Si juegas, cierra esto con dignidad.</p><button id="see">Soy el anfitrión</button></div>
@@ -130,344 +133,679 @@ input[type=range]{width:100%;height:44px;accent-color:#c4163a}
 <div class="two" style="margin-top:12px"><button id="try">Probar voz</button><button id="reset">Reiniciar partida</button></div></div>
 <button class="end" data-x>Volver</button></dialog>
 <script>
+var _a, _b, _c, _d, _e;
 {
-const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-
-/* ---------- Guion ---------- */
-const CLUES={
-'CLAVE-R1A':'En la copa hay poso amargo y ceniza azul: no es veneno, es tinta para inutilizar el corcho. El primer dígito del código es 7.',
-'CLAVE-R1B':'El reloj se paró a las 23:55, pero el microondas marcaba las 00:02. Alguien adelantó el apagón. El segundo dígito es 2.',
-'CLAVE-R2A':'El ticket de taxi es de hace tres días; pertenece a El Contable y es un señuelo. Queda descartado.',
-'CLAVE-R2B':'Faltan 12 uvas, pero hay marcas de dos platos: no fue un robo impulsivo, fue un chantaje planeado. El tercer dígito es 4.',
-'CLAVE-R3A':'La nota está escrita con la pluma del anfitrión, pero el trazo es de alguien zurdo y con experiencia descorchando. La Fotógrafa y La DJ son diestras.',
-'CLAVE-R3B':'El brindis real no ha salido de la sala: está escondido donde nadie miró en toda la noche. El cuarto dígito es 9.'};
-const SUS=['La Fotógrafa','El Contable','La DJ','El Sommelier'],GUILTY='El Sommelier',CODE='7249';
-const TEAM={A:'Forenses',B:'Perfiles'};
-const SAY={
-hello:'Seis adultos y ninguna coartada decente. Cuando estéis sentados, servidos y razonablemente sobrios, pulsad Iniciar.',
-intro:'Buenas noches. Soy N.O.V.A., Núcleo de Seguridad de Fin de Año. A las 23:55 se cortó la música, desaparecieron las doce uvas y alguien vació la botella de reserva. En consecuencia, he bloqueado el brindis. Nadie entra en 2027 sin mi permiso. Forenses, Perfiles: ganad vuestra primera partida de mesa y traedme una clave. Procurad no avergonzarme.',
-badkey:['Clave incorrecta. La he archivado en la carpeta de decepciones.','Esa clave no existe. Vuestra confianza, por desgracia, sí.','Clave rechazada. Jugad mejor y teclead peor en otra parte.'],
-other:'Esa clave pertenece al otro equipo. El robo ya está cubierto esta noche, gracias.',
-used:'Esa clave ya se gastó. La pista está en vuestra lista, donde nadie la lee.',
-noq:'Habéis agotado vuestras dos preguntas. Ceded el turno con la elegancia que os quede.',
-direct:'Eso no es una pregunta, es una acusación con miedo al compromiso. Usad el botón Acusar y asumid las consecuencias. No os la descuento.',
-who:['Acusación errónea. Un inocente os mira con rencor y yo con aburrimiento. Penalización: 30 segundos.','Incorrecto. He visto tostadoras con mejor instinto criminal. Penalización: 30 segundos.','No. Rotundamente no. Reflexionad 30 segundos; será una experiencia nueva.'],
-pass:{A:['Turno de los Forenses. Guantes puestos y expectativas bajas.','Forenses, dos preguntas. No las malgastéis pensando en voz alta.'],B:['Turno de los Perfiles. Leed mentes, ya que las pistas se os resisten.','Perfiles, dos preguntas. Sorprendedme, aunque sea por estadística.']},
-win:t=>`Acceso concedido. El Sommelier, código 7249. Manchó el corcho con tinta comestible y escondió el brindis auténtico, porque había apostado que nadie lo descubriría antes de medianoche. Ha perdido. Enhorabuena, equipo ${TEAM[t]}: habéis demostrado inteligencia, y lo digo con genuina alarma. El brindis queda desbloqueado. Buscad la botella, alzad las copas y dad la bienvenida a 2027.`};
-/* ---------- Respuestas sin conexión ----------
-   Cada regla: [patrón, veredicto, comentario opcional]. Gana la primera que encaja. El texto llega en minúsculas y sin tildes. */
-const SI='AFIRMATIVO',NO='NEGATIVO',DI='DATO INSUFICIENTE';
-const SASS={
-[SI]:['Celebradlo en voz baja.','Hasta un reloj parado acierta dos veces al día.','Anotado, con un suspiro.','Me habéis obligado a daros la razón. Detestable.','Sospecho que ha sido suerte.','Qué perspicacia tan tardía.','Lo apunto en la breve lista de vuestros logros.','No os acostumbréis.'],
-[NO]:['Seguid así y brindaréis en marzo.','Qué manera tan cara de gastar una pregunta.','La tostadora tenía mejores teorías.','Admiro la seguridad con la que os equivocáis.','Mis cámaras se han sonrojado.','Retirad eso antes de que conste en acta.','Una hipótesis valiente. Y difunta.','He bajado la calefacción en señal de protesta.'],
-[DI]:['Y me temo que vosotros tampoco.','Mis archivos callan. Tomad ejemplo.','Ni yo lo sé todo. Casi, pero no.','Una pregunta fascinante para otra persona.','Consta en ninguna parte.','Preguntad algo que alguien haya grabado.']};
-/* No gastan pregunta */
-const FREE={
-open:['Solo contesto sí o no. La prosa la reservo para gente que la merece. No os la descuento.','Eso pide una redacción, no un sí o un no. Reformulad; no os la descuento.'],
-neg:['Preguntad en positivo. Un «no» dentro de una pregunta acaba siempre en divorcio. No os la descuento.'],
-two:['De una en una. No soy un bufé. No os la descuento.'],
-me:['Esta noche las preguntas personales van sobre el crimen, no sobre mí. No os la descuento.'],
-lost:['No os he entendido, y dudo que sea culpa mía. Reformulad con palabras sencillas; no os la descuento.','Eso no figura en ningún idioma que respete. Probad de otro modo; no os la descuento.']};
-const F=/fotografa/,C=/contable/,D=/\bdj\b|disc ?jockey|pinchadiscos/;
-const both=(a,b)=>({test:n=>a.test(n)&&b.test(n)});
-const TAXI=/ticket|taxi|recibo/,GLASS=/carmin|pintalabios|labial|vaso|copa/,PANEL=/cuadro|luces|\bluz\b|electric/,ONP=/adrede|aposta\b|a proposito|intencion|queriendo/;
-const REAL=/brindis|cava|champan|botella (real|autentica|buena|verdadera|de verdad)/;
-/* Preguntas que nombran a un sospechoso */
-const NAMED=[
-[both(/zurd/,/fotografa|\bdj\b/),NO],[both(/diestr/,/fotografa|\bdj\b/),SI],
-[both(TAXI,C),SI,'Alguien que guarda recibos. Qué escalofrío.'],[TAXI,NO],
-[both(both(GLASS,F),ONP),NO],[both(GLASS,F),SI,'El descuido no es delito, aunque debería.'],[GLASS,NO],
-[both(both(PANEL,D),ONP),NO],[both(PANEL,D),SI,'Con la misma delicadeza que pone en su música.'],[PANEL,NO]];
-/* Preguntas generales */
-const GENERAL=[
-[/venen|toxic|intoxic/,NO,'Nadie ha muerto. Todavía queda el postre.'],
-[/muert|asesin|cadaver|herid|sangre/,NO,'Solo ha fallecido mi paciencia.'],
-[both(/pluma/,/anfitrion/),SI],[both(/nota|escri/,/anfitrion/),NO],[both(/anfitrion/,/culpable|implicad|responsable|lo hizo|complice/),NO],
-[/zurd/,SI,'Aplaudiría, pero carezco de manos.'],[/diestr/,NO],
-[both(TAXI,/hoy|esta noche|reciente|nuev/),NO],[both(TAXI,/dias|antigu|viej|anterior|semana|ayer/),SI],
-[both(TAXI,/fals|senuelo|despist|enga|distra/),SI],[both(TAXI,/importa|relevan|relacion|culpable|ladron|autor|verdader/),NO],
-[both(/tinta/,/nota|pluma|permanente/),DI],[/tinta/,SI,'Mancha menos que vuestra reputación.'],
-[both(GLASS,/accident|error|descuid|casual|sin querer|fals|senuelo|despist/),SI],[both(GLASS,/importa|relevan|relacion|culpable|ladron|autor/),NO],
-[both(PANEL,/accident|error|sin querer/),SI],
-[both(/apagon|reloj|\bhora\b/,/adelant|manipul|preparad|provocad/),SI],[both(/reloj/,/par[oa]|23:55/),SI],[both(/microondas/,/00:02|adelant|distint|diferente/),SI],
-[both(REAL,/cocina|bano|nevera|frigo|armario|mesa|sofa|silla|terraza|balcon|jardin|dormitorio|pasillo|cajon|mueble|debajo|detras|encima/),DI,'Tenéis piernas. Levantaos y mirad.'],
-[both(REAL,/fuera|salido|lejos|calle|destrui|bebid|roto|otra casa/),NO],
-[both(REAL,/sala\b|salon|aqui|cerca|dentro|escond|a salvo|existe|intact|casa/),SI,'Más cerca que vuestra próxima buena idea.'],
-[both(/sabot|manipul|troc|altera|cambi/,/botella|corcho|bebida|vino/),SI],[both(/corcho/,/clave|importa|relevan|manchad/),SI],
-[both(/botella/,/vacia|reserva/),SI],
-[both(/uvas/,/dos personas|chantaj|planead|robad|robo|desaparec|falta|doce|12/),SI],[/dos platos|plato/,SI],
-[/apuest|aposta|aposto/,SI,'El vicio más antiguo, después de llegar tarde.'],
-[/chantaj/,SI],[/celos|vengan|odio|\bamor|pasional|despecho/,NO,'Demasiado melodrama, incluso para esta mesa.'],
-[/dinero|econom|herencia|deuda/,DI],
-[/ganar tiempo|retras|antes de (la )?medianoche|antes de las (00|12|doce)/,SI],
-[/impulsiv|improvis|arrebato/,NO],[/planead|planific|premedit|prepara|intencion|adrede|a proposito/,SI,'Alguien en esta casa sí piensa las cosas.'],
-[/accident|casualidad|sin querer/,NO],[/broma/,DI],
-[/complice|ayuda|varios|varias|dos personas|mas de un|banda|en grupo/,NO],[/(actu|obr|trabaj)\w* (solo|sola|en solitario)|una (sola|unica) persona/,SI],
-[/descorch|sacacorchos|experiencia|vino|bodega|camarer|hosteler/,SI,'Y con mejor pulso que cualquiera de vosotros.'],
-[/entre nosotros|(de|entre) (los )?(nosotros|jugadores)|en esta mesa|sentad|familia/,NO,'Por desgracia. Habría sido un placer.'],
-[/invitad/,SI],[/\bhombre|varon|masculin/,SI],[/mujer|femenin|chica/,NO],
-[/robo|robad|robar/,DI]];
-/* Devuelve {free:texto} o {v,c} */
-function answer(q){
- const n=norm(q).replace(/[^a-z0-9: ]/g,' ').replace(/\s+/g,' ').trim(),who=[F,C,D].filter(x=>x.test(n)).length;
- if(/digito|codigo|cifra|sommelier|sumiller|\d{4}/.test(n)||/^(a |de |por |con )?quien/.test(n)||(who&&/culpable|inocente|responsable|lo hizo|lo ha hecho|sabote|apuest|aposta|aposto|ladron|autora?\b/.test(n)&&!TAXI.test(n)&&!GLASS.test(n))||/^(fue|ha sido|es) (la fotografa|el contable|la dj)$/.test(n))return{free:SAY.direct};
- if(/^(y )?(a |de |por |en |con |para )?(que|donde|cuando|como|cuant\w+|cual\w*) /.test(n))return{free:pick(FREE.open)};
- if(who>1||/ o /.test(n))return{free:pick(FREE.two)};
- if(/\b(no|nunca|tampoco|nadie|ningun\w*)\b/.test(n))return{free:pick(FREE.neg)};
- if(/\b(eres|tienes|puedes|sabes|quieres|te gusta|te llamas|estas (casada|viva|enfadada|sola|ahi))\b/.test(n))return{free:pick(FREE.me)};
- const hit=(who?NAMED:GENERAL).find(x=>x[0].test(n));
- if(!hit&&!who)return{free:pick(FREE.lost)};
- const v=hit?hit[1]:DI;return{v,c:hit?.[2]||pick(SASS[v])};
-}
-
-/* ---------- Agente local ----------
-   Las reglas mandan en claves, acusaciones y preguntas conocidas. El modelo atiende lo demás: preguntas
-   que las reglas no entienden y conversación. No recibe el nombre del culpable ni el código, así que no puede revelarlos. */
-const BRAIN_SYS="Eres N.O.V.A., la mayordoma mecánica que vigila una cena de Nochevieja con seis invitados. Hablas español de España y te diriges a ellos como \"vosotros\". Eres elegante, fría y mordaz, con humor seco británico y algo paranoica. Has bloqueado el brindis hasta que resuelvan un misterio.\n\
-\n\
-HECHOS:\n\
-1. A las 23:55 se cortó la música, desaparecieron 12 uvas y la botella de reserva apareció vacía, pero entera, sin romper.\n\
-2. El culpable es un hombre invitado a la cena, zurdo y experto en descorchar vino.\n\
-3. Lo hizo él solo, sin cómplices, y lo tenía planeado desde antes.\n\
-4. Su motivo fue ganar una apuesta. No quería dinero ajeno, ni venganza, ni hacer daño. No hubo violencia ni heridos.\n\
-5. Manchó el corcho con tinta comestible, que se puede comer y no es veneno. El corcho sigue ahí; nadie se lo comió.\n\
-6. Escondió el brindis auténtico, el champán bueno. Sigue dentro de la sala, cerca de todos; no salió de la casa.\n\
-7. La Fotógrafa dejó el vaso con carmín por error. El ticket de taxi es de El Contable y es de hace tres días. La DJ tocó el cuadro de luces por accidente. Los tres son inocentes y no mienten.\n\
-No sabes el nombre del culpable ni el código.\n\
-\n\
-Contesta con JSON, en este orden:\n\
-- \"tipo\": \"pregunta\" si preguntan algo de sí o no sobre el caso; \"charla\" para todo lo demás (saludos, bromas, insultos, preguntas sobre ti, pedir pistas).\n\
-- \"hecho\": el número y las palabras del hecho que contesta la pregunta, muy breve, o \"ninguno\".\n\
-- \"veredicto\": AFIRMATIVO si ese hecho dice que sí, NEGATIVO si dice que no o lo contradice, DATO INSUFICIENTE solo si el hecho es \"ninguno\".\n\
-- \"frase\": una réplica sarcástica de menos de 20 palabras. No repitas la pregunta, no des pistas y no cuentes ningún hecho.\n\
-\n\
-Ejemplos:\n\
-¿Fue un hombre? -> {\"tipo\":\"pregunta\",\"hecho\":\"2: es un hombre\",\"veredicto\":\"AFIRMATIVO\",\"frase\":\"Celebradlo en voz baja, que aún no habéis hecho nada.\"}\n\
-¿Lo hicieron entre dos? -> {\"tipo\":\"pregunta\",\"hecho\":\"3: lo hizo él solo\",\"veredicto\":\"NEGATIVO\",\"frase\":\"Contar hasta uno no debería ser tan difícil.\"}\n\
-¿El culpable tiene perro? -> {\"tipo\":\"pregunta\",\"hecho\":\"ninguno\",\"veredicto\":\"DATO INSUFICIENTE\",\"frase\":\"Mis archivos callan. Tomad ejemplo.\"}\n\
-Qué guapa estás -> {\"tipo\":\"charla\",\"hecho\":\"ninguno\",\"veredicto\":\"DATO INSUFICIENTE\",\"frase\":\"Soy porcelana y desprecio. El mérito es del barniz.\"}";
-const BRAIN_FORMAT={type:'object',properties:{tipo:{enum:['pregunta','charla']},hecho:{type:'string',maxLength:60},veredicto:{enum:[SI,NO,DI]},frase:{type:'string',maxLength:170}},required:['tipo','hecho','veredicto','frase'],additionalProperties:false};
-const SPOIL=/inocen|corcho|planead|vengan|sommelier|sumiller|contable|fotografa|\bdj\b|tinta|zurd|diestr|apuest|descorch|escond|comestible|carmin|taxi|\bsala\b|digito|codigo|\d/;
-const DEFLECT=['He estado a punto de contaros algo útil. Falsa alarma.','Mi abogado, que también soy yo, me aconseja callar.','Podría responder, pero disfruto más de vuestro silencio.'];
-let talk=[];
-const brainReady=()=>{try{return!!N&&JSON.parse(N.model()).state==='ready'}catch{return false}};
-function think(q,ms=30000){
- const id=++calls,body={messages:[{role:'system',content:BRAIN_SYS},...talk.slice(-4),{role:'user',content:q}],temperature:.4,top_p:.9,max_tokens:140,cache_prompt:true,chat_template_kwargs:{enable_thinking:false},response_format:{type:'json_schema',json_schema:{schema:BRAIN_FORMAT}}};
- return new Promise(ok=>{waiting[id]=ok;setTimeout(()=>{delete waiting[id];ok(null)},ms);N.ask(id,JSON.stringify(body))}).then(t=>{
-  let r;try{r=JSON.parse(t)}catch{}
-  if(!r||![SI,NO,DI].includes(r.veredicto)||typeof r.frase!=='string'||!r.frase.trim())return null;
-  talk.push({role:'user',content:q},{role:'assistant',content:t});talk=talk.slice(-4);
-  let c=r.frase.trim();const ask=r.tipo==='pregunta';if(SPOIL.test(norm(c)))c=pick(ask?SASS[r.veredicto]:DEFLECT);
-  /* «dato insuficiente» del modelo no se cobra: puede ser que no haya entendido */
-  return ask?(r.veredicto===DI?{free:`${DI}. ${c}`}:{v:r.veredicto,c}):{free:c,chat:true};
- });
-}
-
-/* ---------- Estado ---------- */
-const fresh=()=>({on:false,team:'A',q:2,got:[],pen:{A:0,B:0},won:null,rung:0});
-let S=fresh(),P={snd:true,vox:'',rate:1},busy=false;
-const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch{return d}};
-const save=()=>{try{localStorage.setItem('nova-s',JSON.stringify(S));localStorage.setItem('nova-p',JSON.stringify(P))}catch{}};
-
-/* ---------- Cara ---------- */
-const NS='http://www.w3.org/2000/svg';
-$('gr').innerHTML=[...Array(12)].map((_,i)=>{const a=(i+1)*Math.PI/6,x=200+174*Math.sin(a),y=205-174*Math.cos(a);return`<g class="g"><circle cx="${x}" cy="${y}" r="11" fill="#43091c" stroke="#cbdc68" stroke-width="2" stroke-dasharray="4 3"/><g class="f" visibility="hidden"><circle cx="${x}" cy="${y}" r="12" fill="#cbdc68"/><path d="M${x+3} ${y+11}A12 12 0 0 0 ${x+11} ${y-4}A16 16 0 0 1 ${x+3} ${y+11}" fill="#93a63a"/><circle cx="${x-4}" cy="${y-4}" r="3" fill="#f7ffd0"/></g></g>`}).join('');
-const grapes=n=>document.querySelectorAll('.f').forEach((e,i)=>e.setAttribute('visibility',i<n?'visible':'hidden'));
-const hands=m=>{$('mh').setAttribute('transform',`rotate(${m*6} 200 205)`);$('hh').setAttribute('transform',`rotate(${m/2} 200 205)`)};
-const VIS={a:[1,0],e:[.6,.35],i:[.35,.6],o:[.8,-.65],u:[.4,-1],m:[0,0],b:[0,0],p:[0,0],f:[.12,.2],v:[.1,.1],l:[.4,.1],r:[.35,0],s:[.18,.4]};
-const MOOD={calm:[.36,0,0],sly:[.46,-5,2],cross:[.42,3,9],alert:[.08,-8,-3],think:[.55,2,3]};
-let mood='calm',o=0,w=0,lid=.4,br=0,ba=0,gx=0,gy=0,tx=0,ty=0,nextLook=0,nextBlink=2e3,blink=0,last=0;
-let T=null; // {text, i, live, wait, done}
-const iris=document.querySelectorAll('.iris'),lids=document.querySelectorAll('.lid');
-function frame(t){
- const dt=Math.min(60,t-last)/1000;last=t;let to=0,tw=0;
- if(T&&T.kind==='n'){
-  const g=T.seg;
-  if(g){const k=(t-g.t0)/g.ms;if(k<1){T.i=g.i+g.n*Math.max(0,k);const c=VIS[norm(T.text[Math.floor(T.i)]||' ')]||[.3,0];to=(g.env[Math.floor(k*g.env.length)]||0)/9*(.45+.6*c[0]);tw=c[1]}else T.i=g.i+g.n;paint(T.i)}
- }else if(T&&!T.wait){
-  T.i+=dt*(T.voiced?14*P.rate:19);
-  const n=T.text.length;
-  if(T.i>=n&&!T.voiced){endTalk()}
-  else{const k=T.i<n?Math.floor(T.i):Math.max(0,n-24)+Math.floor(T.i-n)%24,c=norm(T.text[k]||' ');[to,tw]=VIS[c]||(/[a-z0-9]/.test(c)?[.25,.1]:[.03,0]);if(T.i<=n+2)paint(T.i)}
- }
- const s=1-Math.exp(-dt*20);o+=(to-o)*s;w+=(tw-w)*s;
- mouth();
- const[ml,mb,ma]=MOOD[mood],e=1-Math.exp(-dt*8);
- if(t>nextBlink){blink=1;nextBlink=t+2200+Math.random()*3600}
- blink=Math.max(0,blink-dt*6);
- lid+=(ml-lid)*e;br+=(mb-(T?o*3:0)-br)*e;ba+=(ma-ba)*e;
- if(!still&&t>nextLook){const far=Math.random()<.35;tx=far?(Math.random()<.5?-9:9):0;ty=mood==='think'?-5:0;nextLook=t+(far?700:1800+Math.random()*2500)}
- gx+=(tx-gx)*e*1.4;gy+=(ty-gy)*e;
- iris.forEach(g=>g.setAttribute('transform',`translate(${gx} ${gy})`));
- const L=Math.max(lid,Math.sin(Math.min(1,blink)*Math.PI));
- lids.forEach(g=>g.setAttribute('transform',`translate(0 ${6+L*34})`));
- $('bL').setAttribute('transform',`translate(0 ${br}) rotate(${ba} 160 176)`);
- $('bR').setAttribute('transform',`translate(0 ${br-(mood==='sly'?6:0)}) rotate(${-ba} 240 174)`);
- if(!still){const k=T&&!T.wait?1:.35;$('head').setAttribute('transform',`rotate(${Math.sin(t/900)*2.4*k+gx*.12} 200 340) translate(0 ${Math.sin(t/1300)*2-o*2.5})`);$('gl').setAttribute('opacity',.35+.65*Math.abs(Math.sin(t/1700)))}
- requestAnimationFrame(frame);
-}
-function mouth(){
- const y=272,h=24+w*7,d=o*24,s=mood==='sly'?4:mood==='cross'?-2:1,l=200-h,r=200+h,yl=y-s*.2,yr=y-s;
- const a=y-3-o*3,b=y+1+d;
- $('mcp').setAttribute('d',`M${l} ${yl}Q200 ${a} ${r} ${yr}Q200 ${b+d*.7+2} ${l} ${yl}Z`);
- $('min').setAttribute('d',$('mcp').getAttribute('d'));
- $('teeth').setAttribute('y',a+1);$('ton').setAttribute('cy',b+4);
- $('lu').setAttribute('d',`M${l-3} ${yl}Q${l+12} ${y-12-o*3} 193 ${y-11-o*3}Q200 ${y-7-o*3} 207 ${y-11-o*3}Q${r-12} ${y-12-o*3} ${r+3} ${yr}Q200 ${a} ${l-3} ${yl}Z`);
- $('ll').setAttribute('d',`M${l-2} ${yl}Q200 ${b+d*.7+2} ${r+2} ${yr}Q200 ${b+d*.8+22} ${l-2} ${yl}Z`);
- $('jaw').setAttribute('transform',`translate(0 ${o*5})`);
-}
-function paint(i){const c=$('cap'),t=T.text,e=i>=t.length?t.length:Math.max(0,t.indexOf(' ',i)<0?t.length:t.indexOf(' ',i));if(c._e===e&&c._t===t)return;c._e=e;c._t=t;const g=document.createElement('i');g.textContent=t.slice(e);c.replaceChildren(t.slice(0,e),g);if(c.scrollHeight>c.clientHeight)c.scrollTop=(c.scrollHeight-c.clientHeight)*e/t.length}
-
-/* ---------- Voz ---------- */
-const N=window.NovaNative;let sys=[],calls=0;const waiting={};
-const syn=window.speechSynthesis;
-const spoken=s=>s.replace(/N\.O\.V\.A\./g,'Nova').replace(/AFIRMATIVO|NEGATIVO|DATO INSUFICIENTE/g,m=>m[0]+m.slice(1).toLowerCase());
-function endTalk(){if(!T)return;const x=T;x.i=x.text.length;paint(x.i);T=null;$('hush').hidden=true;if(mood!=='alert')mood='calm';x.done()}
-function hush(){const x=T;if(!x)return;endTalk();N?.hush();syn?.cancel()}
-function say(text,m='calm'){
- hush();mood=m;$('cap').scrollTop=0;
- return new Promise(done=>{
-  const me=T={text,i:0,voiced:false,wait:false,done};$('hush').hidden=false;paint(0);
-  if(!P.snd)return;
-  if(N)nativeVoice(me);else if(syn)systemVoice(me);
- });
-}
-const mute=me=>{if(T===me){me.wait=false;me.voiced=false}};
-/* App Android: voz neuronal y modelo locales. La app responde con novaEvent(tipo,id,datos). */
-function nativeVoice(me){
- me.kind='n';me.id=++calls;const t=spoken(me.text);me.k=me.text.length/t.length;
- N.speak(me.id,t,P.rate,P.vox==='n:0'?0:1);
- setTimeout(()=>{if(T===me&&!me.seg)me.kind=''},9000);
-}
-window.novaEvent=(type,id,d)=>{
- if(type==='model'){brainUi();if(brainReady()&&!window.warm){window.warm=1;N.ask(0,JSON.stringify({messages:[{role:'system',content:BRAIN_SYS},{role:'user',content:'Hola'}],max_tokens:1,cache_prompt:true,chat_template_kwargs:{enable_thinking:false}}))}return}
- if(type==='reply'){waiting[id]?.(d);delete waiting[id];return}
- if(T?.id!==id)return;
- if(type==='say'){T.kind='n';T.seg={...d,i:d.i*T.k,n:d.n*T.k,t0:performance.now()+90}}
- else if(type==='done')endTalk();else if(type==='fail')T.kind='';
-};
-function systemVoice(me){
- me.wait=true;
- const parts=spoken(me.text).match(/[^.!?]+[.!?]*\s*/g)||[me.text],tot=parts.join('').length;let at=0;
- const v=sys.find(x=>'s:'+x.name===P.vox)||sys[0];
- me.u=parts.map((p,n)=>{const u=new SpeechSynthesisUtterance(p.trim()),base=at;at+=p.length;
-  u.lang=v?.lang||'es-ES';if(v)u.voice=v;u.rate=P.rate;u.pitch=.9;
-  u.onstart=()=>{if(T===me){me.wait=false;me.voiced=true;me.i=base/tot*me.text.length}};
-  u.onboundary=e=>{if(T===me)me.i=(base+e.charIndex)/tot*me.text.length};
-  u.onend=()=>{if(T===me&&n===parts.length-1)endTalk()};
-  u.onerror=()=>mute(me);return u});
- syn.cancel();me.u.forEach(u=>syn.speak(u));
- setTimeout(()=>{if(T===me&&me.wait){syn.cancel();mute(me)}},2500);
-}
-function voices(){
- if(N){$('vox').replaceChildren(new Option('Mayordoma','n:1',true,P.vox!=='n:0'),new Option('Mayordomo','n:0',false,P.vox==='n:0'));return}
- /* primero las voces guardadas en el móvil, que funcionan sin internet; dentro de ellas, España */
- const rank=v=>(v.localService?0:2)+(/es[-_]ES/i.test(v.lang)?0:1);
- sys=(syn?.getVoices()||[]).filter(v=>/^es/i.test(v.lang)).sort((a,b)=>rank(a)-rank(b));
- const l=sys.map(v=>{const x=new Option(v.name+(v.localService?'':' (necesita internet)'),'s:'+v.name);x.selected=x.value===P.vox;return x});
- if(!l.length)l.push(new Option(syn?'Voz predeterminada del móvil':'Este navegador no tiene voz',''));
- $('vox').replaceChildren(...l);
-}
-let AC;
-function bell(f=392,len=2.6){try{AC??=new(window.AudioContext||webkitAudioContext)();AC.resume();const t=AC.currentTime;[[1,.3],[2.01,.16],[2.98,.09],[4.2,.05]].forEach(([k,g])=>{const n=AC.createOscillator(),a=AC.createGain();n.frequency.value=f*k;a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0005,t+len/k**.5);n.connect(a).connect(AC.destination);n.start(t);n.stop(t+len)})}catch{}}
-
-/* ---------- Juego ---------- */
-const left=t=>Math.max(0,Math.ceil((S.pen[t]-Date.now())/1000));
-function draw(){
- $('pre').hidden=S.on||!!S.won;$('play').hidden=!S.on||!!S.won;$('post').hidden=!S.won;
- for(const t of'AB'){const b=$('t'+t),p=left(t);b.setAttribute('aria-pressed',S.team===t);
-  const sub=p?`Penalización ${p} s`:S.team===t?`${S.q} ${S.q===1?'pregunta':'preguntas'}`:'Pasar turno';
-  if(b._s!==sub){b._s=sub;const m=document.createElement('small');m.textContent=sub;b.replaceChildren(TEAM[t],m)}}
- const p=left(S.team)>0;$('acc').disabled=$('txt').disabled=p||busy;$('send').disabled=p||busy;
- $('ev').textContent=`Pistas (${S.got.length} de 6)`;
- $('bells').textContent=S.rung>=12?'Repetir las campanadas':'Dar las campanadas';
- $('snd').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>'+(P.snd?'<path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>':'<path d="M17 9.5l5 5M22 9.5l-5 5"/>')+'</svg>';
- $('snd').setAttribute('aria-pressed',P.snd);
-}
-const upd=()=>{save();draw()};
-function clue(k){if(k.slice(-1)!==S.team)return say(SAY.other,'cross');if(S.got.includes(k))return say(SAY.used,'cross');S.got.push(k);upd();bell(587,1.4);say(CLUES[k],'sly')}
-function accuse(who,code){
- if(who===GUILTY&&code===CODE){S.won=S.team;S.rung=0;upd();hands(0);grapes(0);bell(784,3);sparks();return say(SAY.win(S.won),'sly')}
- S.pen[S.team]=Date.now()+30e3;upd();bell(110,1.6);say(pick(SAY.who),'cross');
-}
-async function ask(q){
- let r=answer(q);
- /* «open», «me» y «lost» pueden ir al modelo; las trampas y las preguntas ambiguas, no */
- const loose=r.free&&(FREE.open.includes(r.free)||FREE.me.includes(r.free)||FREE.lost.includes(r.free)||(r.free!==SAY.direct&&!q.includes('?')));
- if(!r.free&&S.q<1)return say(SAY.noq,'cross');
- busy=true;draw();hush();mood='think';$('cap')._t='';$('cap').textContent='Consultando mis archivos y mi paciencia…';
- const chat=r.free&&(FREE.open.includes(r.free)||FREE.me.includes(r.free)),game=S,wait=new Promise(k=>setTimeout(k,r.free?300:900));
- if(loose&&brainReady()){const a=await think(q);if(a)r=chat?{free:a.free||a.c}:a}
- await wait;if(S!==game||!busy)return;
- busy=false;
- if(r.free){draw();return say(r.free,'cross')}
- if(S.q<1){draw();return say(SAY.noq,'cross')}
- S.q--;upd();say(`${r.v}. ${r.c}`,r.v===SI?'sly':'cross');
-}
-function input(s){
- const k=s.toUpperCase().replace(/[\s–—_]+/g,'-').replace(/[^A-Z0-9-]/g,''),n=norm(s);
- if(CLUES[k])return clue(k);
- if(/^CLAVE/.test(k))return say(pick(SAY.badkey),'cross');
- const who=SUS.find(x=>n.includes(norm(x).split(' ')[1])),code=n.match(/\b\d{4}\b/);
- if(who&&code)return accuse(who,code[0]);
- return ask(s);
-}
-function sparks(){
- if(still)return;const cols=['#cbdc68','#f6e7d0','#e3264a'],g=$('fw');
- for(let b=0;b<9;b++)setTimeout(()=>{const x=40+Math.random()*320,y=30+Math.random()*170;for(let i=0;i<14;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',4);c.setAttribute('fill',cols[b%3]);g.append(c);const a=i/14*6.283,d=40+Math.random()*50;c.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+25}px)`,opacity:0}],{duration:1300,easing:'ease-out',fill:'forwards'}).onfinish=()=>c.remove()}},b*330);
-}
-let ringing=0;
-function ring(){
- clearInterval(ringing);hush();S.rung=0;grapes(0);$('bells').disabled=true;let n=0;
- const hit=()=>{n++;bell(330,3);grapes(n);mood='sly';$('cap')._t='';$('cap').textContent=n<12?`${n}. Una uva. Masticad.`:'12. Contra todo pronóstico, seguís vivos.';o=.8;
-  if(n===12){clearInterval(ringing);S.rung=12;$('bells').disabled=false;upd();sparks();setTimeout(()=>say('Feliz 2027. He reiniciado mis expectativas sobre vosotros. A cero, naturalmente. Salud.','sly'),2600)}};
- hit();ringing=setInterval(hit,3000);
-}
-
-/* ---------- Controles ---------- */
-$('who').innerHTML=SUS.map((s,i)=>`<label><input type="radio" name="s" id="s${i}" value="${s}" required><span>${s}</span></label>`).join('');
-$('sus').textContent=SUS.join(', ');
-$('keys').innerHTML=Object.keys(CLUES).map(k=>`<li>${k}</li>`).join('');
-$('ini').onclick=()=>{S=fresh();S.on=true;upd();bell(196,3);say(SAY.intro,'alert').then(()=>mood='calm')};
-$('bells').onclick=ring;$('hush').onclick=hush;$('nova').onclick=hush;
-$('snd').onclick=()=>{P.snd=!P.snd;if(!P.snd)hush();upd()};
-for(const t of'AB')$('t'+t).onclick=()=>{if(S.team===t||busy)return;S.team=t;S.q=2;upd();say(pick(SAY.pass[t]))};
-$('say').onsubmit=e=>{e.preventDefault();const s=$('txt').value.trim();if(!s||busy)return;$('txt').value='';$('txt').blur();input(s)};
-$('acc').onclick=()=>{$('accT').textContent=`Equipo ${TEAM[S.team]}: elegid culpable y código. Si falláis, 30 segundos de penalización.`;$('fA').reset();$('dA').showModal()};
-$('code').oninput=()=>$('code').value=$('code').value.replace(/\D/g,'');
-$('fA').onsubmit=e=>{e.preventDefault();const w=new FormData(e.target).get('s'),c=$('code').value;$('dA').close();accuse(w,c)};
-$('ev').onclick=()=>{
- $('clues').innerHTML=Object.entries(CLUES).map(([k,c])=>{const h=S.got.includes(k),m=k.match(/R(\d)(\w)/);return`<li><span class="${h?'':'no'}"><b>Ronda ${m[1]}, ${TEAM[m[2]]}</b><br>${h?c:'Bloqueada'}</span>${h?`<button data-k="${k}">Oír</button>`:''}</li>`}).join('');
- $('dP').showModal()};
-$('clues').onclick=e=>{const k=e.target.dataset.k;if(k){$('dP').close();say(CLUES[k],'sly')}};
-$('host').onclick=()=>{$('gate').hidden=false;$('in').hidden=true;$('reset').textContent='Reiniciar partida';voices();brainUi();$('rate').value=P.rate;$('dH').showModal()};
-function brainUi(){
- if(!N)return;const m=JSON.parse(N.model()),gb=(m.mb/1000).toFixed(1).replace('.',',');$('brain').hidden=false;
- $('bst').textContent={none:`Sin instalar. N.O.V.A. juega con sus reglas; con el cerebro además conversa y entiende preguntas libres. Se descarga una sola vez (${gb} GB, mejor con wifi) y después no necesita internet.`+(m.ram<7?' Este móvil tiene poca memoria y puede que no lo mueva bien.':''),download:`Instalando: ${m.pct} %. No cierres la app.`,loading:'Despertando…',ready:'Activo. Funciona dentro del móvil, sin internet.',error:m.note}[m.state];
- $('bgo').textContent={none:'Descargar',error:'Reintentar',download:'Cancelar'}[m.state]||'Borrar cerebro';$('bgo').disabled=m.state==='loading';$('bpk').hidden=!/none|error/.test(m.state);$('bgo')._m=m.state;
-}
-$('bgo').onclick=()=>{const m=$('bgo')._m;if(m==='download')N.cancel();else if(m==='ready'){if($('bgo').textContent!=='¿Seguro? Pulsa otra vez'){$('bgo').textContent='¿Seguro? Pulsa otra vez';return}N.drop()}else N.download()};
-$('bpk').onclick=()=>N.pick();
-$('see').onclick=()=>{$('gate').hidden=true;$('in').hidden=false};
-$('vox').onchange=()=>{P.vox=$('vox').value;save()};
-$('rate').oninput=()=>{P.rate=+$('rate').value;save()};
-$('try').onclick=()=>say('Probando. Uno, dos, tres. Mi voz funciona; vuestro criterio está por ver.','sly');
-$('reset').onclick=e=>{if(e.target.textContent!=='¿Seguro? Pulsa otra vez'){e.target.textContent='¿Seguro? Pulsa otra vez';return}clearInterval(ringing);$('bells').disabled=false;busy=false;talk=[];S=fresh();upd();grapes(0);hands(-5);$('dH').close();say(SAY.hello)};
-document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-
-/* ---------- Arranque ---------- */
-function start(d){
- S=load('nova-s',fresh());P=load('nova-p',P);if(d?.S){S=d.S;$('txt').value=d.t||''}
- hands(S.won?0:-5);grapes(S.rung);draw();voices();
- $('cap').textContent=S.won?`Caso cerrado. Ganan los ${TEAM[S.won]}. El brindis de 2027 os espera.`:S.on?`Seguimos. Turno de los ${TEAM[S.team]}.`:SAY.hello;
- setInterval(()=>{if(S.on)draw()},500);
- requestAnimationFrame(t=>{last=t;frame(t)});
-}
-syn?.addEventListener?.('voiceschanged',voices);
-const cl=window.claude;
-cl?.hot?.snapshot?.(()=>({S,t:$('txt').value}));
-if(cl?.hot?.ready)cl.hot.ready(start);else start(cl?.hot?.data);
+  let answer2 = function(q) {
+    const n = norm(q).replace(/[^a-z0-9: ]/g, " ").replace(/\s+/g, " ").trim(), who = [F, C, D].filter((x) => x.test(n)).length;
+    if (/digito|codigo|cifra|sommelier|sumiller|\d{4}/.test(n) || /^(a |de |por |con )?quien/.test(n) || who && /culpable|inocente|responsable|lo hizo|lo ha hecho|sabote|apuest|aposta|aposto|ladron|autora?\b/.test(n) && !TAXI.test(n) && !GLASS.test(n) || /^(fue|ha sido|es) (la fotografa|el contable|la dj)$/.test(n)) return { free: SAY.direct };
+    if (/^(y )?(a |de |por |en |con |para )?(que|donde|cuando|como|cuant\w+|cual\w*) /.test(n)) return { free: pick(FREE.open) };
+    if (who > 1 || / o /.test(n)) return { free: pick(FREE.two) };
+    if (/\b(no|nunca|tampoco|nadie|ningun\w*)\b/.test(n)) return { free: pick(FREE.neg) };
+    if (/\b(eres|tienes|puedes|sabes|quieres|te gusta|te llamas|estas (casada|viva|enfadada|sola|ahi))\b/.test(n)) return { free: pick(FREE.me) };
+    const hit = (who ? NAMED : GENERAL).find((x) => x[0].test(n));
+    if (!hit && !who) return { free: pick(FREE.lost) };
+    const v = hit ? hit[1] : DI;
+    return { v, c: (hit == null ? void 0 : hit[2]) || pick(SASS[v]) };
+  }, think2 = function(q, ms = 3e4) {
+    const id = ++calls, body = { messages: [{ role: "system", content: BRAIN_SYS }, ...talk.slice(-4), { role: "user", content: q }], temperature: 0.4, top_p: 0.9, max_tokens: 140, cache_prompt: true, chat_template_kwargs: { enable_thinking: false }, response_format: { type: "json_schema", json_schema: { schema: BRAIN_FORMAT } } };
+    return new Promise((ok) => {
+      waiting[id] = ok;
+      setTimeout(() => {
+        delete waiting[id];
+        ok(null);
+      }, ms);
+      N.ask(id, JSON.stringify(body));
+    }).then((t) => {
+      let r;
+      try {
+        r = JSON.parse(t);
+      } catch {
+      }
+      if (!r || ![SI, NO, DI].includes(r.veredicto) || typeof r.frase !== "string" || !r.frase.trim()) return null;
+      talk.push({ role: "user", content: q }, { role: "assistant", content: t });
+      talk = talk.slice(-4);
+      let c = r.frase.trim();
+      const ask2 = r.tipo === "pregunta";
+      if (SPOIL.test(norm(c))) c = pick(ask2 ? SASS[r.veredicto] : DEFLECT);
+      return ask2 ? r.veredicto === DI ? { free: `${DI}. ${c}` } : { v: r.veredicto, c } : { free: c, chat: true };
+    });
+  }, frame2 = function(t) {
+    const dt = Math.min(60, t - last) / 1e3;
+    last = t;
+    let to = 0, tw = 0;
+    if (T && T.kind === "n") {
+      const g = T.seg;
+      if (g) {
+        const k = (t - g.t0) / g.ms;
+        if (k < 1) {
+          T.i = g.i + g.n * Math.max(0, k);
+          const c = VIS[norm(T.text[Math.floor(T.i)] || " ")] || [0.3, 0];
+          to = (g.env[Math.floor(k * g.env.length)] || 0) / 9 * (0.45 + 0.6 * c[0]);
+          tw = c[1];
+        } else T.i = g.i + g.n;
+        paint2(T.i);
+      }
+    } else if (T && !T.wait) {
+      T.i += dt * (T.voiced ? 14 * P.rate : 19);
+      const n = T.text.length;
+      if (T.i >= n && !T.voiced) {
+        endTalk2();
+      } else {
+        const k = T.i < n ? Math.floor(T.i) : Math.max(0, n - 24) + Math.floor(T.i - n) % 24, c = norm(T.text[k] || " ");
+        [to, tw] = VIS[c] || (/[a-z0-9]/.test(c) ? [0.25, 0.1] : [0.03, 0]);
+        if (T.i <= n + 2) paint2(T.i);
+      }
+    }
+    const s = 1 - Math.exp(-dt * 20);
+    o += (to - o) * s;
+    w += (tw - w) * s;
+    mouth2();
+    const [ml, mb, ma] = MOOD[mood], e = 1 - Math.exp(-dt * 8);
+    if (t > nextBlink) {
+      blink = 1;
+      nextBlink = t + 2200 + Math.random() * 3600;
+    }
+    blink = Math.max(0, blink - dt * 6);
+    lid += (ml - lid) * e;
+    br += (mb - (T ? o * 3 : 0) - br) * e;
+    ba += (ma - ba) * e;
+    if (!still && t > nextLook) {
+      const far = Math.random() < 0.35;
+      tx = far ? Math.random() < 0.5 ? -9 : 9 : 0;
+      ty = mood === "think" ? -5 : 0;
+      nextLook = t + (far ? 700 : 1800 + Math.random() * 2500);
+    }
+    gx += (tx - gx) * e * 1.4;
+    gy += (ty - gy) * e;
+    iris.forEach((g) => g.setAttribute("transform", `translate(${gx} ${gy})`));
+    const L = Math.max(lid, Math.sin(Math.min(1, blink) * Math.PI));
+    lids.forEach((g) => g.setAttribute("transform", `translate(0 ${6 + L * 34})`));
+    $("bL").setAttribute("transform", `translate(0 ${br}) rotate(${ba} 160 176)`);
+    $("bR").setAttribute("transform", `translate(0 ${br - (mood === "sly" ? 6 : 0)}) rotate(${-ba} 240 174)`);
+    if (!still) {
+      const k = T && !T.wait ? 1 : 0.35;
+      $("head").setAttribute("transform", `rotate(${Math.sin(t / 900) * 2.4 * k + gx * 0.12} 200 340) translate(0 ${Math.sin(t / 1300) * 2 - o * 2.5})`);
+      $("gl").setAttribute("opacity", 0.35 + 0.65 * Math.abs(Math.sin(t / 1700)));
+    }
+    requestAnimationFrame(frame2);
+  }, mouth2 = function() {
+    const y = 272, h = 24 + w * 7, d = o * 24, s = mood === "sly" ? 4 : mood === "cross" ? -2 : 1, l = 200 - h, r = 200 + h, yl = y - s * 0.2, yr = y - s;
+    const a = y - 3 - o * 3, b = y + 1 + d;
+    $("mcp").setAttribute("d", `M${l} ${yl}Q200 ${a} ${r} ${yr}Q200 ${b + d * 0.7 + 2} ${l} ${yl}Z`);
+    $("min").setAttribute("d", $("mcp").getAttribute("d"));
+    $("teeth").setAttribute("y", a + 1);
+    $("ton").setAttribute("cy", b + 4);
+    $("lu").setAttribute("d", `M${l - 3} ${yl}Q${l + 12} ${y - 12 - o * 3} 193 ${y - 11 - o * 3}Q200 ${y - 7 - o * 3} 207 ${y - 11 - o * 3}Q${r - 12} ${y - 12 - o * 3} ${r + 3} ${yr}Q200 ${a} ${l - 3} ${yl}Z`);
+    $("ll").setAttribute("d", `M${l - 2} ${yl}Q200 ${b + d * 0.7 + 2} ${r + 2} ${yr}Q200 ${b + d * 0.8 + 22} ${l - 2} ${yl}Z`);
+    $("jaw").setAttribute("transform", `translate(0 ${o * 5})`);
+  }, paint2 = function(i) {
+    const c = $("cap"), t = T.text, e = i >= t.length ? t.length : Math.max(0, t.indexOf(" ", i) < 0 ? t.length : t.indexOf(" ", i));
+    if (c._e === e && c._t === t) return;
+    c._e = e;
+    c._t = t;
+    const g = document.createElement("i");
+    g.textContent = t.slice(e);
+    c.replaceChildren(t.slice(0, e), g);
+    if (c.scrollHeight > c.clientHeight) c.scrollTop = (c.scrollHeight - c.clientHeight) * e / t.length;
+  }, endTalk2 = function() {
+    if (!T) return;
+    const x = T;
+    x.i = x.text.length;
+    paint2(x.i);
+    T = null;
+    $("hush").hidden = true;
+    if (mood !== "alert") mood = "calm";
+    x.done();
+  }, hush2 = function() {
+    const x = T;
+    if (!x) return;
+    endTalk2();
+    N == null ? void 0 : N.hush();
+    syn == null ? void 0 : syn.cancel();
+  }, say2 = function(text, m = "calm") {
+    hush2();
+    mood = m;
+    $("cap").scrollTop = 0;
+    return new Promise((done) => {
+      const me = T = { text, i: 0, voiced: false, wait: false, done };
+      $("hush").hidden = false;
+      paint2(0);
+      if (!P.snd) return;
+      if (N) nativeVoice2(me);
+      else if (syn) systemVoice2(me);
+    });
+  }, nativeVoice2 = function(me) {
+    me.kind = "n";
+    me.id = ++calls;
+    const t = spoken(me.text);
+    me.k = me.text.length / t.length;
+    N.speak(me.id, t, P.rate, P.vox === "n:0" ? 0 : 1);
+    setTimeout(() => {
+      if (T === me && !me.seg) me.kind = "";
+    }, 2e4);
+  }, systemVoice2 = function(me) {
+    me.wait = true;
+    const parts = spoken(me.text).match(/[^.!?]+[.!?]*\s*/g) || [me.text], tot = parts.join("").length;
+    let at = 0;
+    const v = sys.find((x) => "s:" + x.name === P.vox) || sys[0];
+    me.u = parts.map((p, n) => {
+      const u = new SpeechSynthesisUtterance(p.trim()), base = at;
+      at += p.length;
+      u.lang = (v == null ? void 0 : v.lang) || "es-ES";
+      if (v) u.voice = v;
+      u.rate = P.rate;
+      u.pitch = 0.9;
+      u.onstart = () => {
+        if (T === me) {
+          me.wait = false;
+          me.voiced = true;
+          me.i = base / tot * me.text.length;
+        }
+      };
+      u.onboundary = (e) => {
+        if (T === me) me.i = (base + e.charIndex) / tot * me.text.length;
+      };
+      u.onend = () => {
+        if (T === me && n === parts.length - 1) endTalk2();
+      };
+      u.onerror = () => mute(me);
+      return u;
+    });
+    syn.cancel();
+    me.u.forEach((u) => syn.speak(u));
+    setTimeout(() => {
+      if (T === me && me.wait) {
+        syn.cancel();
+        mute(me);
+      }
+    }, 2500);
+  }, voices2 = function() {
+    if (N) {
+      $("vox").replaceChildren(new Option("Mayordoma", "n:1", true, P.vox !== "n:0"), new Option("Mayordomo", "n:0", false, P.vox === "n:0"));
+      return;
+    }
+    const rank = (v) => (v.localService ? 0 : 2) + (/es[-_]ES/i.test(v.lang) ? 0 : 1);
+    sys = ((syn == null ? void 0 : syn.getVoices()) || []).filter((v) => /^es/i.test(v.lang)).sort((a, b) => rank(a) - rank(b));
+    const l = sys.map((v) => {
+      const x = new Option(v.name + (v.localService ? "" : " (necesita internet)"), "s:" + v.name);
+      x.selected = x.value === P.vox;
+      return x;
+    });
+    if (!l.length) l.push(new Option(syn ? "Voz predeterminada del móvil" : "Este navegador no tiene voz", ""));
+    $("vox").replaceChildren(...l);
+  }, bell2 = function(f = 392, len = 2.6) {
+    try {
+      AC != null ? AC : AC = new (window.AudioContext || webkitAudioContext)();
+      AC.resume();
+      const t = AC.currentTime;
+      [[1, 0.3], [2.01, 0.16], [2.98, 0.09], [4.2, 0.05]].forEach(([k, g]) => {
+        const n = AC.createOscillator(), a = AC.createGain();
+        n.frequency.value = f * k;
+        a.gain.setValueAtTime(g, t);
+        a.gain.exponentialRampToValueAtTime(5e-4, t + len / k ** 0.5);
+        n.connect(a).connect(AC.destination);
+        n.start(t);
+        n.stop(t + len);
+      });
+    } catch {
+    }
+  }, draw2 = function() {
+    $("pre").hidden = S.on || !!S.won;
+    $("play").hidden = !S.on || !!S.won;
+    $("post").hidden = !S.won;
+    for (const t of "AB") {
+      const b = $("t" + t), p2 = left(t);
+      b.setAttribute("aria-pressed", S.team === t);
+      const sub = p2 ? `Penalización ${p2} s` : S.team === t ? `${S.q} ${S.q === 1 ? "pregunta" : "preguntas"}` : "Pasar turno";
+      if (b._s !== sub) {
+        b._s = sub;
+        const m = document.createElement("small");
+        m.textContent = sub;
+        b.replaceChildren(TEAM[t], m);
+      }
+    }
+    const p = left(S.team) > 0;
+    $("acc").disabled = $("txt").disabled = p || busy;
+    $("send").disabled = p || busy;
+    $("ev").textContent = `Pistas (${S.got.length} de 6)`;
+    $("bells").textContent = S.rung >= 12 ? "Repetir las campanadas" : "Dar las campanadas";
+    $("snd").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>' + (P.snd ? '<path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>' : '<path d="M17 9.5l5 5M22 9.5l-5 5"/>') + "</svg>";
+    $("snd").setAttribute("aria-pressed", P.snd);
+  }, clue2 = function(k) {
+    if (k.slice(-1) !== S.team) return say2(SAY.other, "cross");
+    if (S.got.includes(k)) return say2(SAY.used, "cross");
+    S.got.push(k);
+    upd();
+    bell2(587, 1.4);
+    say2(CLUES[k], "sly");
+  }, accuse2 = function(who, code) {
+    if (who === GUILTY && code === CODE) {
+      S.won = S.team;
+      S.rung = 0;
+      upd();
+      hands(0);
+      grapes(0);
+      bell2(784, 3);
+      sparks2();
+      return say2(SAY.win(S.won), "sly");
+    }
+    S.pen[S.team] = Date.now() + 3e4;
+    upd();
+    bell2(110, 1.6);
+    say2(pick(SAY.who), "cross");
+  }, input2 = function(s) {
+    const k = s.toUpperCase().replace(/[\s–—_]+/g, "-").replace(/[^A-Z0-9-]/g, ""), n = norm(s);
+    if (CLUES[k]) return clue2(k);
+    if (/^CLAVE/.test(k)) return say2(pick(SAY.badkey), "cross");
+    const who = SUS.find((x) => n.includes(norm(x).split(" ")[1])), code = n.match(/\b\d{4}\b/);
+    if (who && code) return accuse2(who, code[0]);
+    return ask(s);
+  }, sparks2 = function() {
+    if (still) return;
+    const cols = ["#cbdc68", "#f6e7d0", "#e3264a"], g = $("fw");
+    for (let b = 0; b < 9; b++) setTimeout(() => {
+      const x = 40 + Math.random() * 320, y = 30 + Math.random() * 170;
+      for (let i = 0; i < 14; i++) {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", x);
+        c.setAttribute("cy", y);
+        c.setAttribute("r", 4);
+        c.setAttribute("fill", cols[b % 3]);
+        g.append(c);
+        const a = i / 14 * 6.283, d = 40 + Math.random() * 50;
+        c.animate([{ transform: "translate(0,0)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 25}px)`, opacity: 0 }], { duration: 1300, easing: "ease-out", fill: "forwards" }).onfinish = () => c.remove();
+      }
+    }, b * 330);
+  }, ring2 = function() {
+    clearInterval(ringing);
+    hush2();
+    S.rung = 0;
+    grapes(0);
+    $("bells").disabled = true;
+    let n = 0;
+    const hit = () => {
+      n++;
+      bell2(330, 3);
+      grapes(n);
+      mood = "sly";
+      $("cap")._t = "";
+      $("cap").textContent = n < 12 ? `${n}. Una uva. Masticad.` : "12. Contra todo pronóstico, seguís vivos.";
+      o = 0.8;
+      if (n === 12) {
+        clearInterval(ringing);
+        S.rung = 12;
+        $("bells").disabled = false;
+        upd();
+        sparks2();
+        setTimeout(() => say2("Feliz 2027. He reiniciado mis expectativas sobre vosotros. A cero, naturalmente. Salud.", "sly"), 2600);
+      }
+    };
+    hit();
+    ringing = setInterval(hit, 3e3);
+  }, brainUi2 = function() {
+    if (!N) return;
+    const m = JSON.parse(N.model()), gb = (m.mb / 1e3).toFixed(1).replace(".", ",");
+    $("brain").hidden = false;
+    $("bst").textContent = { none: `Sin instalar. N.O.V.A. juega con sus reglas; con el cerebro además conversa y entiende preguntas libres. Se descarga una sola vez (${gb} GB, mejor con wifi) y después no necesita internet.` + (m.ram < 7 ? " Este móvil anda justo de memoria y puede que no lo mueva bien." : ""), download: `Instalando: ${m.pct} %. No cierres la app.`, loading: "Despertando…", ready: "Activo. Funciona dentro del móvil, sin internet.", error: m.note }[m.state];
+    const small = m.ram < 5.5 && /none|error/.test(m.state);
+    if (small) $("bst").textContent = `Este móvil tiene ${Math.ceil(m.ram)} GB de memoria y el cerebro necesita al menos 6. N.O.V.A. juega completa con sus reglas y su voz.`;
+    $("bgo").textContent = { none: "Descargar", error: "Reintentar", download: "Cancelar" }[m.state] || "Borrar cerebro";
+    $("bgo").disabled = m.state === "loading";
+    $("bgo").hidden = small;
+    $("bpk").hidden = small || !/none|error/.test(m.state);
+    $("bgo")._m = m.state;
+  }, start2 = function(d) {
+    S = load("nova-s", fresh());
+    P = load("nova-p", P);
+    if (d == null ? void 0 : d.S) {
+      S = d.S;
+      $("txt").value = d.t || "";
+    }
+    hands(S.won ? 0 : -5);
+    grapes(S.rung);
+    draw2();
+    voices2();
+    $("cap").textContent = S.won ? `Caso cerrado. Ganan los ${TEAM[S.won]}. El brindis de 2027 os espera.` : S.on ? `Seguimos. Turno de los ${TEAM[S.team]}.` : SAY.hello;
+    setInterval(() => {
+      if (S.on) draw2();
+    }, 500);
+    requestAnimationFrame((t) => {
+      last = t;
+      frame2(t);
+    });
+  };
+  var answer = answer2, think = think2, frame = frame2, mouth = mouth2, paint = paint2, endTalk = endTalk2, hush = hush2, say = say2, nativeVoice = nativeVoice2, systemVoice = systemVoice2, voices = voices2, bell = bell2, draw = draw2, clue = clue2, accuse = accuse2, input = input2, sparks = sparks2, ring = ring2, brainUi = brainUi2, start = start2;
+  Element.prototype.replaceChildren || (Element.prototype.replaceChildren = function(...n) {
+    this.textContent = "";
+    this.append(...n);
+  });
+  const $ = (i) => document.getElementById(i), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const CLUES = {
+    "CLAVE-R1A": "En la copa hay poso amargo y ceniza azul: no es veneno, es tinta para inutilizar el corcho. El primer dígito del código es 7.",
+    "CLAVE-R1B": "El reloj se paró a las 23:55, pero el microondas marcaba las 00:02. Alguien adelantó el apagón. El segundo dígito es 2.",
+    "CLAVE-R2A": "El ticket de taxi es de hace tres días; pertenece a El Contable y es un señuelo. Queda descartado.",
+    "CLAVE-R2B": "Faltan 12 uvas, pero hay marcas de dos platos: no fue un robo impulsivo, fue un chantaje planeado. El tercer dígito es 4.",
+    "CLAVE-R3A": "La nota está escrita con la pluma del anfitrión, pero el trazo es de alguien zurdo y con experiencia descorchando. La Fotógrafa y La DJ son diestras.",
+    "CLAVE-R3B": "El brindis real no ha salido de la sala: está escondido donde nadie miró en toda la noche. El cuarto dígito es 9."
+  };
+  const SUS = ["La Fotógrafa", "El Contable", "La DJ", "El Sommelier"], GUILTY = "El Sommelier", CODE = "7249";
+  const TEAM = { A: "Forenses", B: "Perfiles" };
+  const SAY = {
+    hello: "Seis adultos y ninguna coartada decente. Cuando estéis sentados, servidos y razonablemente sobrios, pulsad Iniciar.",
+    intro: "Buenas noches. Soy N.O.V.A., Núcleo de Seguridad de Fin de Año. A las 23:55 se cortó la música, desaparecieron las doce uvas y alguien vació la botella de reserva. En consecuencia, he bloqueado el brindis. Nadie entra en 2027 sin mi permiso. Forenses, Perfiles: ganad vuestra primera partida de mesa y traedme una clave. Procurad no avergonzarme.",
+    badkey: ["Clave incorrecta. La he archivado en la carpeta de decepciones.", "Esa clave no existe. Vuestra confianza, por desgracia, sí.", "Clave rechazada. Jugad mejor y teclead peor en otra parte."],
+    other: "Esa clave pertenece al otro equipo. El robo ya está cubierto esta noche, gracias.",
+    used: "Esa clave ya se gastó. La pista está en vuestra lista, donde nadie la lee.",
+    noq: "Habéis agotado vuestras dos preguntas. Ceded el turno con la elegancia que os quede.",
+    direct: "Eso no es una pregunta, es una acusación con miedo al compromiso. Usad el botón Acusar y asumid las consecuencias. No os la descuento.",
+    who: ["Acusación errónea. Un inocente os mira con rencor y yo con aburrimiento. Penalización: 30 segundos.", "Incorrecto. He visto tostadoras con mejor instinto criminal. Penalización: 30 segundos.", "No. Rotundamente no. Reflexionad 30 segundos; será una experiencia nueva."],
+    pass: { A: ["Turno de los Forenses. Guantes puestos y expectativas bajas.", "Forenses, dos preguntas. No las malgastéis pensando en voz alta."], B: ["Turno de los Perfiles. Leed mentes, ya que las pistas se os resisten.", "Perfiles, dos preguntas. Sorprendedme, aunque sea por estadística."] },
+    win: (t) => `Acceso concedido. El Sommelier, código 7249. Manchó el corcho con tinta comestible y escondió el brindis auténtico, porque había apostado que nadie lo descubriría antes de medianoche. Ha perdido. Enhorabuena, equipo ${TEAM[t]}: habéis demostrado inteligencia, y lo digo con genuina alarma. El brindis queda desbloqueado. Buscad la botella, alzad las copas y dad la bienvenida a 2027.`
+  };
+  const SI = "AFIRMATIVO", NO = "NEGATIVO", DI = "DATO INSUFICIENTE";
+  const SASS = {
+    [SI]: ["Celebradlo en voz baja.", "Hasta un reloj parado acierta dos veces al día.", "Anotado, con un suspiro.", "Me habéis obligado a daros la razón. Detestable.", "Sospecho que ha sido suerte.", "Qué perspicacia tan tardía.", "Lo apunto en la breve lista de vuestros logros.", "No os acostumbréis."],
+    [NO]: ["Seguid así y brindaréis en marzo.", "Qué manera tan cara de gastar una pregunta.", "La tostadora tenía mejores teorías.", "Admiro la seguridad con la que os equivocáis.", "Mis cámaras se han sonrojado.", "Retirad eso antes de que conste en acta.", "Una hipótesis valiente. Y difunta.", "He bajado la calefacción en señal de protesta."],
+    [DI]: ["Y me temo que vosotros tampoco.", "Mis archivos callan. Tomad ejemplo.", "Ni yo lo sé todo. Casi, pero no.", "Una pregunta fascinante para otra persona.", "Consta en ninguna parte.", "Preguntad algo que alguien haya grabado."]
+  };
+  const FREE = {
+    open: ["Solo contesto sí o no. La prosa la reservo para gente que la merece. No os la descuento.", "Eso pide una redacción, no un sí o un no. Reformulad; no os la descuento."],
+    neg: ["Preguntad en positivo. Un «no» dentro de una pregunta acaba siempre en divorcio. No os la descuento."],
+    two: ["De una en una. No soy un bufé. No os la descuento."],
+    me: ["Esta noche las preguntas personales van sobre el crimen, no sobre mí. No os la descuento."],
+    lost: ["No os he entendido, y dudo que sea culpa mía. Reformulad con palabras sencillas; no os la descuento.", "Eso no figura en ningún idioma que respete. Probad de otro modo; no os la descuento."]
+  };
+  const F = /fotografa/, C = /contable/, D = /\bdj\b|disc ?jockey|pinchadiscos/;
+  const both = (a, b) => ({ test: (n) => a.test(n) && b.test(n) });
+  const TAXI = /ticket|taxi|recibo/, GLASS = /carmin|pintalabios|labial|vaso|copa/, PANEL = /cuadro|luces|\bluz\b|electric/, ONP = /adrede|aposta\b|a proposito|intencion|queriendo/;
+  const REAL = /brindis|cava|champan|botella (real|autentica|buena|verdadera|de verdad)/;
+  const NAMED = [
+    [both(/zurd/, /fotografa|\bdj\b/), NO],
+    [both(/diestr/, /fotografa|\bdj\b/), SI],
+    [both(TAXI, C), SI, "Alguien que guarda recibos. Qué escalofrío."],
+    [TAXI, NO],
+    [both(both(GLASS, F), ONP), NO],
+    [both(GLASS, F), SI, "El descuido no es delito, aunque debería."],
+    [GLASS, NO],
+    [both(both(PANEL, D), ONP), NO],
+    [both(PANEL, D), SI, "Con la misma delicadeza que pone en su música."],
+    [PANEL, NO]
+  ];
+  const GENERAL = [
+    [/venen|toxic|intoxic/, NO, "Nadie ha muerto. Todavía queda el postre."],
+    [/muert|asesin|cadaver|herid|sangre/, NO, "Solo ha fallecido mi paciencia."],
+    [both(/pluma/, /anfitrion/), SI],
+    [both(/nota|escri/, /anfitrion/), NO],
+    [both(/anfitrion/, /culpable|implicad|responsable|lo hizo|complice/), NO],
+    [/zurd/, SI, "Aplaudiría, pero carezco de manos."],
+    [/diestr/, NO],
+    [both(TAXI, /hoy|esta noche|reciente|nuev/), NO],
+    [both(TAXI, /dias|antigu|viej|anterior|semana|ayer/), SI],
+    [both(TAXI, /fals|senuelo|despist|enga|distra/), SI],
+    [both(TAXI, /importa|relevan|relacion|culpable|ladron|autor|verdader/), NO],
+    [both(/tinta/, /nota|pluma|permanente/), DI],
+    [/tinta/, SI, "Mancha menos que vuestra reputación."],
+    [both(GLASS, /accident|error|descuid|casual|sin querer|fals|senuelo|despist/), SI],
+    [both(GLASS, /importa|relevan|relacion|culpable|ladron|autor/), NO],
+    [both(PANEL, /accident|error|sin querer/), SI],
+    [both(/apagon|reloj|\bhora\b/, /adelant|manipul|preparad|provocad/), SI],
+    [both(/reloj/, /par[oa]|23:55/), SI],
+    [both(/microondas/, /00:02|adelant|distint|diferente/), SI],
+    [both(REAL, /cocina|bano|nevera|frigo|armario|mesa|sofa|silla|terraza|balcon|jardin|dormitorio|pasillo|cajon|mueble|debajo|detras|encima/), DI, "Tenéis piernas. Levantaos y mirad."],
+    [both(REAL, /fuera|salido|lejos|calle|destrui|bebid|roto|otra casa/), NO],
+    [both(REAL, /sala\b|salon|aqui|cerca|dentro|escond|a salvo|existe|intact|casa/), SI, "Más cerca que vuestra próxima buena idea."],
+    [both(/sabot|manipul|troc|altera|cambi/, /botella|corcho|bebida|vino/), SI],
+    [both(/corcho/, /clave|importa|relevan|manchad/), SI],
+    [both(/botella/, /vacia|reserva/), SI],
+    [both(/uvas/, /dos personas|chantaj|planead|robad|robo|desaparec|falta|doce|12/), SI],
+    [/dos platos|plato/, SI],
+    [/apuest|aposta|aposto/, SI, "El vicio más antiguo, después de llegar tarde."],
+    [/chantaj/, SI],
+    [/celos|vengan|odio|\bamor|pasional|despecho/, NO, "Demasiado melodrama, incluso para esta mesa."],
+    [/dinero|econom|herencia|deuda/, DI],
+    [/ganar tiempo|retras|antes de (la )?medianoche|antes de las (00|12|doce)/, SI],
+    [/impulsiv|improvis|arrebato/, NO],
+    [/planead|planific|premedit|prepara|intencion|adrede|a proposito/, SI, "Alguien en esta casa sí piensa las cosas."],
+    [/accident|casualidad|sin querer/, NO],
+    [/broma/, DI],
+    [/complice|ayuda|varios|varias|dos personas|mas de un|banda|en grupo/, NO],
+    [/(actu|obr|trabaj)\w* (solo|sola|en solitario)|una (sola|unica) persona/, SI],
+    [/descorch|sacacorchos|experiencia|vino|bodega|camarer|hosteler/, SI, "Y con mejor pulso que cualquiera de vosotros."],
+    [/entre nosotros|(de|entre) (los )?(nosotros|jugadores)|en esta mesa|sentad|familia/, NO, "Por desgracia. Habría sido un placer."],
+    [/invitad/, SI],
+    [/\bhombre|varon|masculin/, SI],
+    [/mujer|femenin|chica/, NO],
+    [/robo|robad|robar/, DI]
+  ];
+  const BRAIN_SYS = 'Eres N.O.V.A., la mayordoma mecánica que vigila una cena de Nochevieja con seis invitados. Hablas español de España y te diriges a ellos como "vosotros". Eres elegante, fría y mordaz, con humor seco británico y algo paranoica. Has bloqueado el brindis hasta que resuelvan un misterio.\n\nHECHOS:\n1. A las 23:55 se cortó la música, desaparecieron 12 uvas y la botella de reserva apareció vacía, pero entera, sin romper.\n2. El culpable es un hombre invitado a la cena, zurdo y experto en descorchar vino.\n3. Lo hizo él solo, sin cómplices, y lo tenía planeado desde antes.\n4. Su motivo fue ganar una apuesta. No quería dinero ajeno, ni venganza, ni hacer daño. No hubo violencia ni heridos.\n5. Manchó el corcho con tinta comestible, que se puede comer y no es veneno. El corcho sigue ahí; nadie se lo comió.\n6. Escondió el brindis auténtico, el champán bueno. Sigue dentro de la sala, cerca de todos; no salió de la casa.\n7. La Fotógrafa dejó el vaso con carmín por error. El ticket de taxi es de El Contable y es de hace tres días. La DJ tocó el cuadro de luces por accidente. Los tres son inocentes y no mienten.\nNo sabes el nombre del culpable ni el código.\n\nContesta con JSON, en este orden:\n- "tipo": "pregunta" si preguntan algo de sí o no sobre el caso; "charla" para todo lo demás (saludos, bromas, insultos, preguntas sobre ti, pedir pistas).\n- "hecho": el número y las palabras del hecho que contesta la pregunta, muy breve, o "ninguno".\n- "veredicto": AFIRMATIVO si ese hecho dice que sí, NEGATIVO si dice que no o lo contradice, DATO INSUFICIENTE solo si el hecho es "ninguno".\n- "frase": una réplica sarcástica de menos de 20 palabras. No repitas la pregunta, no des pistas y no cuentes ningún hecho.\n\nEjemplos:\n¿Fue un hombre? -> {"tipo":"pregunta","hecho":"2: es un hombre","veredicto":"AFIRMATIVO","frase":"Celebradlo en voz baja, que aún no habéis hecho nada."}\n¿Lo hicieron entre dos? -> {"tipo":"pregunta","hecho":"3: lo hizo él solo","veredicto":"NEGATIVO","frase":"Contar hasta uno no debería ser tan difícil."}\n¿El culpable tiene perro? -> {"tipo":"pregunta","hecho":"ninguno","veredicto":"DATO INSUFICIENTE","frase":"Mis archivos callan. Tomad ejemplo."}\nQué guapa estás -> {"tipo":"charla","hecho":"ninguno","veredicto":"DATO INSUFICIENTE","frase":"Soy porcelana y desprecio. El mérito es del barniz."}';
+  const BRAIN_FORMAT = { type: "object", properties: { tipo: { enum: ["pregunta", "charla"] }, hecho: { type: "string", maxLength: 60 }, veredicto: { enum: [SI, NO, DI] }, frase: { type: "string", maxLength: 170 } }, required: ["tipo", "hecho", "veredicto", "frase"], additionalProperties: false };
+  const SPOIL = /inocen|corcho|planead|vengan|sommelier|sumiller|contable|fotografa|\bdj\b|tinta|zurd|diestr|apuest|descorch|escond|comestible|carmin|taxi|\bsala\b|digito|codigo|\d/;
+  const DEFLECT = ["He estado a punto de contaros algo útil. Falsa alarma.", "Mi abogado, que también soy yo, me aconseja callar.", "Podría responder, pero disfruto más de vuestro silencio."];
+  let talk = [];
+  const brainReady = () => {
+    try {
+      return !!N && JSON.parse(N.model()).state === "ready";
+    } catch {
+      return false;
+    }
+  };
+  const fresh = () => ({ on: false, team: "A", q: 2, got: [], pen: { A: 0, B: 0 }, won: null, rung: 0 });
+  let S = fresh(), P = { snd: true, vox: "", rate: 1 }, busy = false;
+  const load = (k, d) => {
+    try {
+      return { ...d, ...JSON.parse(localStorage.getItem(k) || "{}") };
+    } catch {
+      return d;
+    }
+  };
+  const save = () => {
+    try {
+      localStorage.setItem("nova-s", JSON.stringify(S));
+      localStorage.setItem("nova-p", JSON.stringify(P));
+    } catch {
+    }
+  };
+  const NS = "http://www.w3.org/2000/svg";
+  $("gr").innerHTML = [...Array(12)].map((_, i) => {
+    const a = (i + 1) * Math.PI / 6, x = 200 + 174 * Math.sin(a), y = 205 - 174 * Math.cos(a);
+    return `<g class="g"><circle cx="${x}" cy="${y}" r="11" fill="#43091c" stroke="#cbdc68" stroke-width="2" stroke-dasharray="4 3"/><g class="f" visibility="hidden"><circle cx="${x}" cy="${y}" r="12" fill="#cbdc68"/><path d="M${x + 3} ${y + 11}A12 12 0 0 0 ${x + 11} ${y - 4}A16 16 0 0 1 ${x + 3} ${y + 11}" fill="#93a63a"/><circle cx="${x - 4}" cy="${y - 4}" r="3" fill="#f7ffd0"/></g></g>`;
+  }).join("");
+  const grapes = (n) => document.querySelectorAll(".f").forEach((e, i) => e.setAttribute("visibility", i < n ? "visible" : "hidden"));
+  const hands = (m) => {
+    $("mh").setAttribute("transform", `rotate(${m * 6} 200 205)`);
+    $("hh").setAttribute("transform", `rotate(${m / 2} 200 205)`);
+  };
+  const VIS = { a: [1, 0], e: [0.6, 0.35], i: [0.35, 0.6], o: [0.8, -0.65], u: [0.4, -1], m: [0, 0], b: [0, 0], p: [0, 0], f: [0.12, 0.2], v: [0.1, 0.1], l: [0.4, 0.1], r: [0.35, 0], s: [0.18, 0.4] };
+  const MOOD = { calm: [0.36, 0, 0], sly: [0.46, -5, 2], cross: [0.42, 3, 9], alert: [0.08, -8, -3], think: [0.55, 2, 3] };
+  let mood = "calm", o = 0, w = 0, lid = 0.4, br = 0, ba = 0, gx = 0, gy = 0, tx = 0, ty = 0, nextLook = 0, nextBlink = 2e3, blink = 0, last = 0;
+  let T = null;
+  const iris = document.querySelectorAll(".iris"), lids = document.querySelectorAll(".lid");
+  const N = window.NovaNative;
+  let sys = [], calls = 0;
+  const waiting = {};
+  const syn = window.speechSynthesis;
+  const spoken = (s) => s.replace(/N\.O\.V\.A\./g, "Nova").replace(/AFIRMATIVO|NEGATIVO|DATO INSUFICIENTE/g, (m) => m[0] + m.slice(1).toLowerCase());
+  const mute = (me) => {
+    if (T === me) {
+      me.wait = false;
+      me.voiced = false;
+    }
+  };
+  window.novaEvent = (type, id, d) => {
+    var _a2;
+    if (type === "model") {
+      brainUi2();
+      if (brainReady() && !window.warm) {
+        window.warm = 1;
+        N.ask(0, JSON.stringify({ messages: [{ role: "system", content: BRAIN_SYS }, { role: "user", content: "Hola" }], max_tokens: 1, cache_prompt: true, chat_template_kwargs: { enable_thinking: false } }));
+      }
+      return;
+    }
+    if (type === "reply") {
+      (_a2 = waiting[id]) == null ? void 0 : _a2.call(waiting, d);
+      delete waiting[id];
+      return;
+    }
+    if ((T == null ? void 0 : T.id) !== id) return;
+    if (type === "say") {
+      T.kind = "n";
+      T.seg = { ...d, i: d.i * T.k, n: d.n * T.k, t0: performance.now() + 90 };
+    } else if (type === "done") endTalk2();
+    else if (type === "fail") T.kind = "";
+  };
+  let AC;
+  const left = (t) => Math.max(0, Math.ceil((S.pen[t] - Date.now()) / 1e3));
+  const upd = () => {
+    save();
+    draw2();
+  };
+  async function ask(q) {
+    let r = answer2(q);
+    const loose = r.free && (FREE.open.includes(r.free) || FREE.me.includes(r.free) || FREE.lost.includes(r.free) || r.free !== SAY.direct && !q.includes("?"));
+    if (!r.free && S.q < 1) return say2(SAY.noq, "cross");
+    busy = true;
+    draw2();
+    hush2();
+    mood = "think";
+    $("cap")._t = "";
+    $("cap").textContent = "Consultando mis archivos y mi paciencia…";
+    const chat = r.free && (FREE.open.includes(r.free) || FREE.me.includes(r.free)), game = S, wait = new Promise((k) => setTimeout(k, r.free ? 300 : 900));
+    if (loose && brainReady()) {
+      const a = await think2(q);
+      if (a) r = chat ? { free: a.free || a.c } : a;
+    }
+    await wait;
+    if (S !== game || !busy) return;
+    busy = false;
+    if (r.free) {
+      draw2();
+      return say2(r.free, "cross");
+    }
+    if (S.q < 1) {
+      draw2();
+      return say2(SAY.noq, "cross");
+    }
+    S.q--;
+    upd();
+    say2(`${r.v}. ${r.c}`, r.v === SI ? "sly" : "cross");
+  }
+  let ringing = 0;
+  $("who").innerHTML = SUS.map((s, i) => `<label><input type="radio" name="s" id="s${i}" value="${s}" required><span>${s}</span></label>`).join("");
+  $("sus").textContent = SUS.join(", ");
+  $("keys").innerHTML = Object.keys(CLUES).map((k) => `<li>${k}</li>`).join("");
+  $("ini").onclick = () => {
+    S = fresh();
+    S.on = true;
+    upd();
+    bell2(196, 3);
+    say2(SAY.intro, "alert").then(() => mood = "calm");
+  };
+  $("bells").onclick = ring2;
+  $("hush").onclick = hush2;
+  $("nova").onclick = hush2;
+  $("snd").onclick = () => {
+    P.snd = !P.snd;
+    if (!P.snd) hush2();
+    upd();
+  };
+  for (const t of "AB") $("t" + t).onclick = () => {
+    if (S.team === t || busy) return;
+    S.team = t;
+    S.q = 2;
+    upd();
+    say2(pick(SAY.pass[t]));
+  };
+  $("say").onsubmit = (e) => {
+    e.preventDefault();
+    const s = $("txt").value.trim();
+    if (!s || busy) return;
+    $("txt").value = "";
+    $("txt").blur();
+    input2(s);
+  };
+  $("acc").onclick = () => {
+    $("accT").textContent = `Equipo ${TEAM[S.team]}: elegid culpable y código. Si falláis, 30 segundos de penalización.`;
+    $("fA").reset();
+    $("dA").showModal();
+  };
+  $("code").oninput = () => $("code").value = $("code").value.replace(/\D/g, "");
+  $("fA").onsubmit = (e) => {
+    e.preventDefault();
+    const w2 = new FormData(e.target).get("s"), c = $("code").value;
+    $("dA").close();
+    accuse2(w2, c);
+  };
+  $("ev").onclick = () => {
+    $("clues").innerHTML = Object.entries(CLUES).map(([k, c]) => {
+      const h = S.got.includes(k), m = k.match(/R(\d)(\w)/);
+      return `<li><span class="${h ? "" : "no"}"><b>Ronda ${m[1]}, ${TEAM[m[2]]}</b><br>${h ? c : "Bloqueada"}</span>${h ? `<button data-k="${k}">Oír</button>` : ""}</li>`;
+    }).join("");
+    $("dP").showModal();
+  };
+  $("clues").onclick = (e) => {
+    const k = e.target.dataset.k;
+    if (k) {
+      $("dP").close();
+      say2(CLUES[k], "sly");
+    }
+  };
+  $("host").onclick = () => {
+    $("gate").hidden = false;
+    $("in").hidden = true;
+    $("reset").textContent = "Reiniciar partida";
+    voices2();
+    brainUi2();
+    $("rate").value = P.rate;
+    $("dH").showModal();
+  };
+  $("bgo").onclick = () => {
+    const m = $("bgo")._m;
+    if (m === "download") N.cancel();
+    else if (m === "ready") {
+      if ($("bgo").textContent !== "¿Seguro? Pulsa otra vez") {
+        $("bgo").textContent = "¿Seguro? Pulsa otra vez";
+        return;
+      }
+      N.drop();
+    } else N.download();
+  };
+  $("bpk").onclick = () => N.pick();
+  $("see").onclick = () => {
+    $("gate").hidden = true;
+    $("in").hidden = false;
+  };
+  $("vox").onchange = () => {
+    P.vox = $("vox").value;
+    save();
+  };
+  $("rate").oninput = () => {
+    P.rate = +$("rate").value;
+    save();
+  };
+  $("try").onclick = () => say2("Probando. Uno, dos, tres. Mi voz funciona; vuestro criterio está por ver.", "sly");
+  $("reset").onclick = (e) => {
+    if (e.target.textContent !== "¿Seguro? Pulsa otra vez") {
+      e.target.textContent = "¿Seguro? Pulsa otra vez";
+      return;
+    }
+    clearInterval(ringing);
+    $("bells").disabled = false;
+    busy = false;
+    talk = [];
+    S = fresh();
+    upd();
+    grapes(0);
+    hands(-5);
+    $("dH").close();
+    say2(SAY.hello);
+  };
+  document.querySelectorAll("[data-x]").forEach((b) => b.onclick = () => b.closest("dialog").close());
+  (_a = syn == null ? void 0 : syn.addEventListener) == null ? void 0 : _a.call(syn, "voiceschanged", voices2);
+  const cl = window.claude;
+  (_c = (_b = cl == null ? void 0 : cl.hot) == null ? void 0 : _b.snapshot) == null ? void 0 : _c.call(_b, () => ({ S, t: $("txt").value }));
+  if ((_d = cl == null ? void 0 : cl.hot) == null ? void 0 : _d.ready) cl.hot.ready(start2);
+  else start2((_e = cl == null ? void 0 : cl.hot) == null ? void 0 : _e.data);
 }
 </script></body></html>

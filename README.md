@@ -8,13 +8,13 @@ Juego de misterio para una cena de Nochevieja: dos equipos, seis claves y una ma
 
 1. Descarga el APK desde Releases en el móvil y ábrelo.
 2. Permite instalar aplicaciones de esa fuente cuando el sistema lo pida.
-3. Opcional: Anfitrión, Soy el anfitrión, Cerebro local, Descargar (3,3 GB, una sola vez).
+3. Opcional: Anfitrión, Soy el anfitrión, Cerebro local, Descargar (3,3 GB, una sola vez; requiere 6 GB de RAM o más, mejor 8).
 
 HarmonyOS NEXT / HarmonyOS 5 no ejecuta APK.
 
 ## Cómo funciona
 
-- **Interfaz:** `app/src/main/assets/index.html`, con la cara en SVG, las reglas del juego y el agente.
+- **Interfaz:** `web/index.html`, con la cara en SVG, las reglas del juego y el agente.
 - **Reglas:** deciden claves, acusaciones y preguntas conocidas, al instante.
 - **Cerebro (opcional):** Gemma 4 E2B con llama.cpp, en un proceso local que solo escucha en 127.0.0.1. Atiende la conversación y las preguntas que las reglas no entienden. No recibe ni el culpable ni el código.
 - **Voz:** Piper (`es_ES-sharvard`) con sherpa-onnx, sin conexión.
@@ -27,6 +27,12 @@ Requiere JDK 17 o posterior, Gradle 8.9 o posterior, Android SDK 34 y `binutils-
 
 ```bash
 ./preparar.sh
+```
+
+Si cambias `web/index.html`, regenera la versión para WebView antiguos:
+
+```bash
+node web/compilar.mjs
 ```
 
 ```bash
