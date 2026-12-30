@@ -237,7 +237,7 @@ const GENERAL=[
 [/robo|robad|robar/,DI]];
 /* Devuelve {free:texto} o {v,c} */
 function answer(q){
- const n=norm(q).replace(/[^a-z0-9: ]/g,' ').replace(/\s+/g,' ').trim(),who=WHO.filter(x=>x.test(n)).length;
+ const n=norm(q).replace(/[^a-z0-9: ]/g,' ').replace(/\b(con )?(la |su )?(mano )?(izquierda|zocat[ao])\b/g,' zurda').replace(/\b(con )?(la |su )?mano derecha\b/g,' diestra').replace(/\s+/g,' ').trim(),who=WHO.filter(x=>x.test(n)).length;
  if(/digito|codigo|cifra|\d{4}/.test(n)||/^(a |de |por |con )?quien/.test(n)||(who&&/culpable|inocente|responsable|lo hizo|lo ha hecho|sabote|apuest|aposta|aposto|ladron|autora?\b/.test(n)&&!TAXI.test(n)&&!GLASS.test(n))||(who&&ONP.test(n))||/^(fue|ha sido|es) (la fotografa|el contable|la dj|el sommelier|el sumiller)$/.test(n))return{free:SAY.direct};
  if(/^(y )?(a |de |por |en |con |para )?(que|donde|cuando|como|cuant\w+|cual\w*) /.test(n))return{free:pick(FREE.open)};
  if(who>1||/ o /.test(n))return{free:pick(FREE.two)};
@@ -251,7 +251,7 @@ function answer(q){
 /* ---------- Agente local ----------
    Las reglas mandan en claves, acusaciones y preguntas conocidas. El modelo atiende lo demás: preguntas
    que las reglas no entienden y conversación. No recibe el nombre del culpable ni el código, así que no puede revelarlos. */
-const brainSys=()=>{const c=CASES[S.who],f=c.fem;return BRAIN_BASE.replace('%PERSONA%',f?'una mujer invitada a la cena, zurda':'un hombre invitado a la cena, zurdo').replace('%RASGO%',['acostumbrada a trabajar en la penumbra','meticuloso con los números','con buen oído para elegir el momento','experto en descorchar vino'][S.who]).replace('%DIESTROS%',c.right.map(i=>SUS[i]).join(' y ')).replace('%EJ%',f?'"hecho":"2: es una mujer","veredicto":"NEGATIVO"':'"hecho":"2: es un hombre","veredicto":"AFIRMATIVO"')};
+const brainSys=()=>{const c=CASES[S.who],f=c.fem;return BRAIN_BASE.replace('%PERSONA%',f?'una mujer invitada a la cena, zurda':'un hombre invitado a la cena, zurdo').replace('%RASGO%',['acostumbrada a trabajar en la penumbra','meticuloso con los números','con buen oído para elegir el momento','experto en descorchar vino'][S.who]).replace('%EJ%',f?'"hecho":"2: es una mujer","veredicto":"NEGATIVO"':'"hecho":"2: es un hombre","veredicto":"AFIRMATIVO"')};
 const BRAIN_BASE="Eres N.O.V.A., la mayordoma mecánica que vigila una cena de Nochevieja con seis invitados. Hablas español de España y te diriges a ellos como \"vosotros\". Eres elegante, fría y mordaz, con humor seco británico y algo paranoica. Has bloqueado el brindis hasta que resuelvan un misterio.\n\
 \n\
 HECHOS:\n\
@@ -261,7 +261,7 @@ HECHOS:\n\
 4. Su motivo fue ganar una apuesta. No quería dinero ajeno, ni venganza, ni hacer daño. No hubo violencia ni heridos.\n\
 5. Manchó el corcho con tinta comestible, que se puede comer y no es veneno. El corcho sigue ahí; nadie se lo comió.\n\
 6. Escondió el brindis auténtico, el champán bueno. Sigue dentro de la sala, cerca de todos; no salió de la casa.\n\
-7. La Fotógrafa dejó el vaso con carmín por error. El ticket de taxi es de El Contable y es de hace tres días. La DJ tocó el cuadro de luces. %DIESTROS% escriben con la derecha.\n\
+7. La Fotógrafa dejó el vaso con carmín por error. El ticket de taxi es de El Contable y es de hace tres días. La DJ tocó el cuadro de luces.\n\
 8. No consta si un sospechoso concreto es culpable o inocente, ni si miente: eso es DATO INSUFICIENTE.\n\
 No sabes el nombre del culpable ni el código.\n\
 \n\
@@ -277,7 +277,7 @@ Ejemplos:\n\
 ¿El culpable tiene perro? -> {\"tipo\":\"pregunta\",\"hecho\":\"ninguno\",\"veredicto\":\"DATO INSUFICIENTE\",\"frase\":\"Mis archivos callan. Tomad ejemplo.\"}\n\
 Qué guapa estás -> {\"tipo\":\"charla\",\"hecho\":\"ninguno\",\"veredicto\":\"DATO INSUFICIENTE\",\"frase\":\"Soy porcelana y desprecio. El mérito es del barniz.\"}";
 const BRAIN_FORMAT={type:'object',properties:{tipo:{enum:['pregunta','charla']},hecho:{type:'string',maxLength:60},veredicto:{enum:[SI,NO,DI]},frase:{type:'string',maxLength:170}},required:['tipo','hecho','veredicto','frase'],additionalProperties:false};
-const SPOIL=/penumbra|numeros|oido|hombre|mujer|cuadro|inocen|corcho|planead|vengan|sommelier|sumiller|contable|fotografa|\bdj\b|tinta|zurd|diestr|apuest|descorch|escond|comestible|carmin|taxi|\bsala\b|digito|codigo|\d/;
+const SPOIL=/invitada|varon|izquierd|derecha|penumbra|numeros|oido|hombre|mujer|cuadro|inocen|corcho|planead|vengan|sommelier|sumiller|contable|fotografa|\bdj\b|tinta|zurd|diestr|apuest|descorch|escond|comestible|carmin|taxi|\bsala\b|digito|codigo|\d/;
 const DEFLECT=['He estado a punto de contaros algo útil. Falsa alarma.','Mi abogado, que también soy yo, me aconseja callar.','Podría responder, pero disfruto más de vuestro silencio.'];
 let talk=[];
 const brainReady=()=>{try{return!!N&&JSON.parse(N.model()).state==='ready'}catch{return false}};
