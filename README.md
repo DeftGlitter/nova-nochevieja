@@ -6,7 +6,7 @@ Cada partida reparte al azar culpable y código. El panel del anfitrión permite
 
 ## Instalar
 
-1. Descarga el APK desde Releases en el móvil y ábrelo.
+1. Descarga el APK desde la [rama apk](https://github.com/DeftGlitter/nova-nochevieja/tree/apk) en el móvil y ábrelo.
 2. Permite instalar aplicaciones de esa fuente cuando el sistema lo pida.
 3. Opcional: Anfitrión, Soy el anfitrión, Cerebro local, Descargar (3,3 GB, una sola vez; requiere 6 GB de RAM o más, mejor 8).
 
