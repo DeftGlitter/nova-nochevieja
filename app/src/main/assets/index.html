@@ -58,6 +58,7 @@ dialog input:not([type=range]),dialog select{background:#fff;border-color:#b98a7
 #clues button{margin-left:10px}
 #clues li{display:flex;align-items:center;padding:10px 0;border-top:1px solid #cfae92}
 #clues span{flex:1}#clues .no{color:#7d5148}
+#sus{margin:0 0 12px;padding-left:20px}
 #keys{columns:2;padding:0;margin:0 0 12px;list-style:none;font-weight:700}
 input[type=range]{width:100%;height:44px;accent-color:#c4163a}
 .end{margin-top:12px;width:100%}
@@ -119,35 +120,41 @@ input[type=range]{width:100%;height:44px;accent-color:#c4163a}
 <form class="say" id="say"><input id="txt" aria-label="Clave o pregunta" placeholder="Clave o pregunta de sí o no" autocomplete="off" maxlength="300" enterkeyhint="send"><button id="send">Enviar</button></form>
 <div class="two"><button id="ev">Pistas</button><button id="acc" class="go">Acusar</button></div>
 </div>
-<div id="post" hidden><button id="bells" class="go">Dar las campanadas</button></div>
+<div id="post" hidden><button id="bells" class="go">Dar las campanadas</button><button id="again" style="width:100%;margin-top:8px">Nuevo caso</button></div>
 </footer>
 <dialog id="dA" aria-labelledby="hA"><h2 id="hA">Acusación formal</h2><p id="accT"></p>
 <form id="fA"><div id="who" role="radiogroup" aria-label="Sospechoso"></div><input id="code" aria-label="Código de cuatro cifras" placeholder="0000" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required><button class="go">Acusar</button></form><button class="end" data-x>Volver</button></dialog>
-<dialog id="dP" aria-labelledby="hP"><h2 id="hP">Pistas</h2><p>A las 23:55 se cortó la música y desaparecieron las 12 uvas. La botella de reserva apareció vacía, junto a un vaso manchado de carmín y un ticket de taxi.</p><p><b>Sospechosos:</b> <span id="sus"></span>.</p><ul id="clues"></ul><button class="end" data-x>Volver</button></dialog>
+<dialog id="dP" aria-labelledby="hP"><h2 id="hP">Pistas</h2><p>A las 23:55 se cortó la música y desaparecieron las 12 uvas. La botella de reserva apareció vacía, junto a un vaso manchado de carmín y un ticket de taxi.</p><h3>Sospechosos</h3><ul id="sus"></ul><h3>Resultados</h3><ul id="clues"></ul><button class="end" data-x>Volver</button></dialog>
 <dialog id="dH" aria-labelledby="hH"><h2 id="hH">Panel del anfitrión</h2>
 <div id="gate"><p>Contiene las claves de las rondas. Si juegas, cierra esto con dignidad.</p><button id="see">Soy el anfitrión</button></div>
 <div id="in" hidden><h3>Claves (entrega una al equipo que gane su partida)</h3><ul id="keys"></ul>
 <label for="vox"><h3>Voz</h3></label><select id="vox"></select>
 <label for="rate"><h3>Velocidad</h3></label><input type="range" id="rate" min="0.7" max="1.4" step="0.05">
 <section id="brain" hidden><h3>Cerebro local</h3><p id="bst"></p><div class="two"><button id="bgo">Descargar</button><button id="bpk">Elegir archivo</button></div></section>
-<div class="two" style="margin-top:12px"><button id="try">Probar voz</button><button id="reset">Reiniciar partida</button></div></div>
+<div class="two" style="margin-top:12px"><button id="try">Probar voz</button><button id="reset">Nuevo caso</button></div>
+<label for="mode"><h3>Culpable y código</h3></label><select id="mode"><option value="azar">Al azar (desde el próximo caso)</option><option value="fijo">Caso original (desde el próximo caso)</option></select><button class="end" id="sol">Ver solución</button><p id="solT" role="status" style="margin:12px 0 0;font-weight:700"></p></div>
 <button class="end" data-x>Volver</button></dialog>
 <script>
 var _a, _b, _c, _d, _e;
 {
-  let answer2 = function(q) {
-    const n = norm(q).replace(/[^a-z0-9: ]/g, " ").replace(/\s+/g, " ").trim(), who = [F, C, D].filter((x) => x.test(n)).length;
-    if (/digito|codigo|cifra|sommelier|sumiller|\d{4}/.test(n) || /^(a |de |por |con )?quien/.test(n) || who && /culpable|inocente|responsable|lo hizo|lo ha hecho|sabote|apuest|aposta|aposto|ladron|autora?\b/.test(n) && !TAXI.test(n) && !GLASS.test(n) || /^(fue|ha sido|es) (la fotografa|el contable|la dj)$/.test(n)) return { free: SAY.direct };
+  let deal2 = function() {
+    if (P.mode === "fijo") return { who: 3, code: "7249" };
+    const u = new Uint32Array(5);
+    crypto.getRandomValues(u);
+    return { who: u[0] % 4, code: [1, 2, 3, 4].map((i) => u[i] % 10).join("") };
+  }, answer2 = function(q) {
+    const n = norm(q).replace(/[^a-z0-9: ]/g, " ").replace(/\s+/g, " ").trim(), who = WHO.filter((x) => x.test(n)).length;
+    if (/digito|codigo|cifra|\d{4}/.test(n) || /^(a |de |por |con )?quien/.test(n) || who && /culpable|inocente|responsable|lo hizo|lo ha hecho|sabote|apuest|aposta|aposto|ladron|autora?\b/.test(n) && !TAXI.test(n) && !GLASS.test(n) || who && ONP.test(n) || /^(fue|ha sido|es) (la fotografa|el contable|la dj|el sommelier|el sumiller)$/.test(n)) return { free: SAY.direct };
     if (/^(y )?(a |de |por |en |con |para )?(que|donde|cuando|como|cuant\w+|cual\w*) /.test(n)) return { free: pick(FREE.open) };
     if (who > 1 || / o /.test(n)) return { free: pick(FREE.two) };
     if (/\b(no|nunca|tampoco|nadie|ningun\w*)\b/.test(n)) return { free: pick(FREE.neg) };
     if (/\b(eres|tienes|puedes|sabes|quieres|te gusta|te llamas|estas (casada|viva|enfadada|sola|ahi))\b/.test(n)) return { free: pick(FREE.me) };
     const hit = (who ? NAMED : GENERAL).find((x) => x[0].test(n));
     if (!hit && !who) return { free: pick(FREE.lost) };
-    const v = hit ? hit[1] : DI;
+    const v = hit ? typeof hit[1] === "function" ? hit[1](n) : hit[1] : DI;
     return { v, c: (hit == null ? void 0 : hit[2]) || pick(SASS[v]) };
   }, think2 = function(q, ms = 3e4) {
-    const id = ++calls, body = { messages: [{ role: "system", content: BRAIN_SYS }, ...talk.slice(-4), { role: "user", content: q }], temperature: 0.4, top_p: 0.9, max_tokens: 140, cache_prompt: true, chat_template_kwargs: { enable_thinking: false }, response_format: { type: "json_schema", json_schema: { schema: BRAIN_FORMAT } } };
+    const id = ++calls, body = { messages: [{ role: "system", content: brainSys() }, ...talk.slice(-4), { role: "user", content: q }], temperature: 0.4, top_p: 0.9, max_tokens: 140, cache_prompt: true, chat_template_kwargs: { enable_thinking: false }, response_format: { type: "json_schema", json_schema: { schema: BRAIN_FORMAT } } };
     return new Promise((ok) => {
       waiting[id] = ok;
       setTimeout(() => {
@@ -377,9 +384,9 @@ var _a, _b, _c, _d, _e;
     S.got.push(k);
     upd();
     bell2(587, 1.4);
-    say2(CLUES[k], "sly");
+    say2(clueText(k), "sly");
   }, accuse2 = function(who, code) {
-    if (who === GUILTY && code === CODE) {
+    if (who === SUS[S.who] && code === S.code) {
       S.won = S.team;
       S.rung = 0;
       upd();
@@ -395,7 +402,7 @@ var _a, _b, _c, _d, _e;
     say2(pick(SAY.who), "cross");
   }, input2 = function(s) {
     const k = s.toUpperCase().replace(/[\s–—_]+/g, "-").replace(/[^A-Z0-9-]/g, ""), n = norm(s);
-    if (CLUES[k]) return clue2(k);
+    if (KEYS.includes(k)) return clue2(k);
     if (/^CLAVE/.test(k)) return say2(pick(SAY.badkey), "cross");
     const who = SUS.find((x) => n.includes(norm(x).split(" ")[1])), code = n.match(/\b\d{4}\b/);
     if (who && code) return accuse2(who, code[0]);
@@ -454,9 +461,21 @@ var _a, _b, _c, _d, _e;
     $("bgo").hidden = small;
     $("bpk").hidden = small || !/none|error/.test(m.state);
     $("bgo")._m = m.state;
+  }, renew2 = function() {
+    clearInterval(ringing);
+    $("bells").disabled = false;
+    busy = false;
+    talk = [];
+    S = fresh();
+    upd();
+    grapes(0);
+    hands(-5);
+    say2(SAY.hello);
   }, start2 = function(d) {
-    S = load("nova-s", fresh());
     P = load("nova-p", P);
+    S = load("nova-s", { old: true });
+    if (S.old && S.who === void 0 || !S.on || S.won) S = fresh();
+    save();
     if (d == null ? void 0 : d.S) {
       S = d.S;
       $("txt").value = d.t || "";
@@ -474,7 +493,7 @@ var _a, _b, _c, _d, _e;
       frame2(t);
     });
   };
-  var answer = answer2, think = think2, frame = frame2, mouth = mouth2, paint = paint2, endTalk = endTalk2, hush = hush2, say = say2, nativeVoice = nativeVoice2, systemVoice = systemVoice2, voices = voices2, bell = bell2, draw = draw2, clue = clue2, accuse = accuse2, input = input2, sparks = sparks2, ring = ring2, brainUi = brainUi2, start = start2;
+  var deal = deal2, answer = answer2, think = think2, frame = frame2, mouth = mouth2, paint = paint2, endTalk = endTalk2, hush = hush2, say = say2, nativeVoice = nativeVoice2, systemVoice = systemVoice2, voices = voices2, bell = bell2, draw = draw2, clue = clue2, accuse = accuse2, input = input2, sparks = sparks2, ring = ring2, brainUi = brainUi2, renew = renew2, start = start2;
   Element.prototype.replaceChildren || (Element.prototype.replaceChildren = function(...n) {
     this.textContent = "";
     this.append(...n);
@@ -482,27 +501,39 @@ var _a, _b, _c, _d, _e;
   const $ = (i) => document.getElementById(i), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const CLUES = {
-    "CLAVE-R1A": "En la copa hay poso amargo y ceniza azul: no es veneno, es tinta para inutilizar el corcho. El primer dígito del código es 7.",
-    "CLAVE-R1B": "El reloj se paró a las 23:55, pero el microondas marcaba las 00:02. Alguien adelantó el apagón. El segundo dígito es 2.",
-    "CLAVE-R2A": "El ticket de taxi es de hace tres días; pertenece a El Contable y es un señuelo. Queda descartado.",
-    "CLAVE-R2B": "Faltan 12 uvas, pero hay marcas de dos platos: no fue un robo impulsivo, fue un chantaje planeado. El tercer dígito es 4.",
-    "CLAVE-R3A": "La nota está escrita con la pluma del anfitrión, pero el trazo es de alguien zurdo y con experiencia descorchando. La Fotógrafa y La DJ son diestras.",
-    "CLAVE-R3B": "El brindis real no ha salido de la sala: está escondido donde nadie miró en toda la noche. El cuarto dígito es 9."
+  const SUS = ["La Fotógrafa", "El Contable", "La DJ", "El Sommelier"];
+  const ABOUT = ["no soltaba su copa en toda la noche", "guarda todos los recibos", "andaba cerca del cuadro de luces", "cuidaba de las botellas"];
+  const TICKET = "El ticket de taxi es de hace tres días; pertenece a El Contable y es un señuelo. Queda descartado.";
+  const CASES = [
+    { fem: true, out: 1, right: [2, 3], r2a: TICKET, trait: "acostumbrado a trabajar en la penumbra", r3a: "La DJ y El Sommelier son diestros.", how: "Se dejó la copa con carmín junto a la botella, manchó el corcho con tinta comestible y escondió el brindis auténtico" },
+    { fem: false, out: 0, right: [2, 3], r2a: "El vaso con carmín es de La Fotógrafa, que lo olvidó horas antes; es un señuelo. Queda descartada.", trait: "meticuloso con los números", r3a: "La DJ y El Sommelier son diestros.", how: "Se le cayó un ticket de hace tres días mientras manchaba el corcho con tinta comestible y escondía el brindis auténtico" },
+    { fem: true, out: 1, right: [0, 3], r2a: TICKET, trait: "con oído para elegir el momento exacto", r3a: "La Fotógrafa y El Sommelier son diestros.", how: "Provocó el apagón desde el cuadro de luces, manchó el corcho con tinta comestible y escondió el brindis auténtico" },
+    { fem: false, out: 1, right: [0, 2], r2a: TICKET, trait: "con experiencia descorchando", r3a: "La Fotógrafa y La DJ son diestras.", how: "Manchó el corcho con tinta comestible y escondió el brindis auténtico" }
+  ];
+  const KEYS = ["CLAVE-R1A", "CLAVE-R1B", "CLAVE-R2A", "CLAVE-R2B", "CLAVE-R3A", "CLAVE-R3B"];
+  const clueText = (k) => {
+    const c = CASES[S.who], d = S.code;
+    return {
+      "CLAVE-R1A": `En la copa hay poso amargo y ceniza azul: no es veneno, es tinta para inutilizar el corcho. El primer dígito del código es ${d[0]}.`,
+      "CLAVE-R1B": `El reloj se paró a las 23:55, pero el microondas marcaba las 00:02. Alguien adelantó el apagón. El segundo dígito es ${d[1]}.`,
+      "CLAVE-R2A": c.r2a,
+      "CLAVE-R2B": `Faltan 12 uvas, pero hay marcas de dos platos: no fue un robo impulsivo, fue un chantaje planeado. El tercer dígito es ${d[2]}.`,
+      "CLAVE-R3A": `La nota está escrita con la pluma del anfitrión, pero el trazo es de alguien zurdo y ${c.trait}. ${c.r3a}`,
+      "CLAVE-R3B": `El brindis real no ha salido de la sala: está escondido donde nadie miró en toda la noche. El cuarto dígito es ${d[3]}.`
+    }[k];
   };
-  const SUS = ["La Fotógrafa", "El Contable", "La DJ", "El Sommelier"], GUILTY = "El Sommelier", CODE = "7249";
   const TEAM = { A: "Forenses", B: "Perfiles" };
   const SAY = {
     hello: "Seis adultos y ninguna coartada decente. Cuando estéis sentados, servidos y razonablemente sobrios, pulsad Iniciar.",
-    intro: "Buenas noches. Soy N.O.V.A., Núcleo de Seguridad de Fin de Año. A las 23:55 se cortó la música, desaparecieron las doce uvas y alguien vació la botella de reserva. En consecuencia, he bloqueado el brindis. Nadie entra en 2027 sin mi permiso. Forenses, Perfiles: ganad vuestra primera partida de mesa y traedme una clave. Procurad no avergonzarme.",
+    intro: "Buenas noches. Soy N.O.V.A., Núcleo de Seguridad de Fin de Año. A las 23:55 se cortó la música, desaparecieron las doce uvas y alguien vació la botella de reserva. Hay cuatro sospechosos: una fotógrafa, un contable, una DJ y un sommelier. En consecuencia, he bloqueado el brindis. Nadie entra en 2027 sin mi permiso. Forenses, Perfiles: ganad vuestra primera partida de mesa y traedme una clave. Procurad no avergonzarme.",
     badkey: ["Clave incorrecta. La he archivado en la carpeta de decepciones.", "Esa clave no existe. Vuestra confianza, por desgracia, sí.", "Clave rechazada. Jugad mejor y teclead peor en otra parte."],
     other: "Esa clave pertenece al otro equipo. El robo ya está cubierto esta noche, gracias.",
     used: "Esa clave ya se gastó. La pista está en vuestra lista, donde nadie la lee.",
     noq: "Habéis agotado vuestras dos preguntas. Ceded el turno con la elegancia que os quede.",
     direct: "Eso no es una pregunta, es una acusación con miedo al compromiso. Usad el botón Acusar y asumid las consecuencias. No os la descuento.",
-    who: ["Acusación errónea. Un inocente os mira con rencor y yo con aburrimiento. Penalización: 30 segundos.", "Incorrecto. He visto tostadoras con mejor instinto criminal. Penalización: 30 segundos.", "No. Rotundamente no. Reflexionad 30 segundos; será una experiencia nueva."],
+    who: ["Acusación errónea. Falla el nombre, el código o ambos, y no pienso aclararlo. Penalización: 30 segundos.", "Incorrecto. He visto tostadoras con mejor instinto criminal. Penalización: 30 segundos.", "No. Rotundamente no. Reflexionad 30 segundos; será una experiencia nueva."],
     pass: { A: ["Turno de los Forenses. Guantes puestos y expectativas bajas.", "Forenses, dos preguntas. No las malgastéis pensando en voz alta."], B: ["Turno de los Perfiles. Leed mentes, ya que las pistas se os resisten.", "Perfiles, dos preguntas. Sorprendedme, aunque sea por estadística."] },
-    win: (t) => `Acceso concedido. El Sommelier, código 7249. Manchó el corcho con tinta comestible y escondió el brindis auténtico, porque había apostado que nadie lo descubriría antes de medianoche. Ha perdido. Enhorabuena, equipo ${TEAM[t]}: habéis demostrado inteligencia, y lo digo con genuina alarma. El brindis queda desbloqueado. Buscad la botella, alzad las copas y dad la bienvenida a 2027.`
+    win: (t) => `Acceso concedido. ${SUS[S.who]}, código ${S.code}. ${CASES[S.who].how}, porque había apostado que nadie lo descubriría antes de medianoche. Ha perdido. Enhorabuena, equipo ${TEAM[t]}: habéis demostrado inteligencia, y lo digo con genuina alarma. El brindis queda desbloqueado. Buscad la botella, alzad las copas y dad la bienvenida a 2027.`
   };
   const SI = "AFIRMATIVO", NO = "NEGATIVO", DI = "DATO INSUFICIENTE";
   const SASS = {
@@ -517,19 +548,19 @@ var _a, _b, _c, _d, _e;
     me: ["Esta noche las preguntas personales van sobre el crimen, no sobre mí. No os la descuento."],
     lost: ["No os he entendido, y dudo que sea culpa mía. Reformulad con palabras sencillas; no os la descuento.", "Eso no figura en ningún idioma que respete. Probad de otro modo; no os la descuento."]
   };
-  const F = /fotografa/, C = /contable/, D = /\bdj\b|disc ?jockey|pinchadiscos/;
+  const F = /fotografa/, C = /contable/, D = /\bdj\b|disc ?jockey|pinchadiscos/, G = /sommelier|sumiller/;
+  const WHO = [F, C, D, G], is = (i) => () => S.who === i ? SI : NO, isnt = (i) => () => S.who === i ? NO : SI;
+  const hand = (v) => (n) => CASES[S.who].right.includes(WHO.findIndex((x) => x.test(n))) ? v : DI;
   const both = (a, b) => ({ test: (n) => a.test(n) && b.test(n) });
   const TAXI = /ticket|taxi|recibo/, GLASS = /carmin|pintalabios|labial|vaso|copa/, PANEL = /cuadro|luces|\bluz\b|electric/, ONP = /adrede|aposta\b|a proposito|intencion|queriendo/;
   const REAL = /brindis|cava|champan|botella (real|autentica|buena|verdadera|de verdad)/;
   const NAMED = [
-    [both(/zurd/, /fotografa|\bdj\b/), NO],
-    [both(/diestr/, /fotografa|\bdj\b/), SI],
+    [/zurd/, hand(NO)],
+    [/diestr/, hand(SI)],
     [both(TAXI, C), SI, "Alguien que guarda recibos. Qué escalofrío."],
     [TAXI, NO],
-    [both(both(GLASS, F), ONP), NO],
     [both(GLASS, F), SI, "El descuido no es delito, aunque debería."],
     [GLASS, NO],
-    [both(both(PANEL, D), ONP), NO],
     [both(PANEL, D), SI, "Con la misma delicadeza que pone en su música."],
     [PANEL, NO]
   ];
@@ -543,13 +574,14 @@ var _a, _b, _c, _d, _e;
     [/diestr/, NO],
     [both(TAXI, /hoy|esta noche|reciente|nuev/), NO],
     [both(TAXI, /dias|antigu|viej|anterior|semana|ayer/), SI],
-    [both(TAXI, /fals|senuelo|despist|enga|distra/), SI],
-    [both(TAXI, /importa|relevan|relacion|culpable|ladron|autor|verdader/), NO],
+    [both(TAXI, /fals|senuelo|despist|enga|distra/), isnt(1)],
+    [both(TAXI, /importa|relevan|relacion|culpable|ladron|autor|verdader/), is(1)],
     [both(/tinta/, /nota|pluma|permanente/), DI],
     [/tinta/, SI, "Mancha menos que vuestra reputación."],
-    [both(GLASS, /accident|error|descuid|casual|sin querer|fals|senuelo|despist/), SI],
-    [both(GLASS, /importa|relevan|relacion|culpable|ladron|autor/), NO],
-    [both(PANEL, /accident|error|sin querer/), SI],
+    [both(GLASS, /accident|error|descuid|casual|sin querer/), SI],
+    [both(GLASS, /fals|senuelo|despist/), isnt(0)],
+    [both(GLASS, /importa|relevan|relacion|culpable|ladron|autor/), is(0)],
+    [both(PANEL, /accident|error|sin querer/), DI, "Tocarlo, lo tocaron. El resto es trabajo vuestro."],
     [both(/apagon|reloj|\bhora\b/, /adelant|manipul|preparad|provocad/), SI],
     [both(/reloj/, /par[oa]|23:55/), SI],
     [both(/microondas/, /00:02|adelant|distint|diferente/), SI],
@@ -572,16 +604,23 @@ var _a, _b, _c, _d, _e;
     [/broma/, DI],
     [/complice|ayuda|varios|varias|dos personas|mas de un|banda|en grupo/, NO],
     [/(actu|obr|trabaj)\w* (solo|sola|en solitario)|una (sola|unica) persona/, SI],
-    [/descorch|sacacorchos|experiencia|vino|bodega|camarer|hosteler/, SI, "Y con mejor pulso que cualquiera de vosotros."],
+    [/descorch|sacacorchos|\bvinos?\b|bodega|camarer|hosteler/, is(3)],
+    [/\bfotos?\b|camara|penumbra|revelad|oscuridad/, is(0)],
+    [/numeros|cuentas|contabil|oficina|impuestos|finanzas/, is(1)],
+    [/mezcl|pinchar|discoteca|\boido|ritmo/, is(2)],
     [/entre nosotros|(de|entre) (los )?(nosotros|jugadores)|en esta mesa|sentad|familia/, NO, "Por desgracia. Habría sido un placer."],
     [/invitad/, SI],
-    [/\bhombre|varon|masculin/, SI],
-    [/mujer|femenin|chica/, NO],
+    [/\bhombre|varon|masculin/, () => CASES[S.who].fem ? NO : SI],
+    [/mujer|femenin|chica/, () => CASES[S.who].fem ? SI : NO],
     [/robo|robad|robar/, DI]
   ];
-  const BRAIN_SYS = 'Eres N.O.V.A., la mayordoma mecánica que vigila una cena de Nochevieja con seis invitados. Hablas español de España y te diriges a ellos como "vosotros". Eres elegante, fría y mordaz, con humor seco británico y algo paranoica. Has bloqueado el brindis hasta que resuelvan un misterio.\n\nHECHOS:\n1. A las 23:55 se cortó la música, desaparecieron 12 uvas y la botella de reserva apareció vacía, pero entera, sin romper.\n2. El culpable es un hombre invitado a la cena, zurdo y experto en descorchar vino.\n3. Lo hizo él solo, sin cómplices, y lo tenía planeado desde antes.\n4. Su motivo fue ganar una apuesta. No quería dinero ajeno, ni venganza, ni hacer daño. No hubo violencia ni heridos.\n5. Manchó el corcho con tinta comestible, que se puede comer y no es veneno. El corcho sigue ahí; nadie se lo comió.\n6. Escondió el brindis auténtico, el champán bueno. Sigue dentro de la sala, cerca de todos; no salió de la casa.\n7. La Fotógrafa dejó el vaso con carmín por error. El ticket de taxi es de El Contable y es de hace tres días. La DJ tocó el cuadro de luces por accidente. Los tres son inocentes y no mienten.\nNo sabes el nombre del culpable ni el código.\n\nContesta con JSON, en este orden:\n- "tipo": "pregunta" si preguntan algo de sí o no sobre el caso; "charla" para todo lo demás (saludos, bromas, insultos, preguntas sobre ti, pedir pistas).\n- "hecho": el número y las palabras del hecho que contesta la pregunta, muy breve, o "ninguno".\n- "veredicto": AFIRMATIVO si ese hecho dice que sí, NEGATIVO si dice que no o lo contradice, DATO INSUFICIENTE solo si el hecho es "ninguno".\n- "frase": una réplica sarcástica de menos de 20 palabras. No repitas la pregunta, no des pistas y no cuentes ningún hecho.\n\nEjemplos:\n¿Fue un hombre? -> {"tipo":"pregunta","hecho":"2: es un hombre","veredicto":"AFIRMATIVO","frase":"Celebradlo en voz baja, que aún no habéis hecho nada."}\n¿Lo hicieron entre dos? -> {"tipo":"pregunta","hecho":"3: lo hizo él solo","veredicto":"NEGATIVO","frase":"Contar hasta uno no debería ser tan difícil."}\n¿El culpable tiene perro? -> {"tipo":"pregunta","hecho":"ninguno","veredicto":"DATO INSUFICIENTE","frase":"Mis archivos callan. Tomad ejemplo."}\nQué guapa estás -> {"tipo":"charla","hecho":"ninguno","veredicto":"DATO INSUFICIENTE","frase":"Soy porcelana y desprecio. El mérito es del barniz."}';
+  const brainSys = () => {
+    const c = CASES[S.who], f = c.fem;
+    return BRAIN_BASE.replace("%PERSONA%", f ? "una mujer invitada a la cena, zurda" : "un hombre invitado a la cena, zurdo").replace("%RASGO%", ["acostumbrada a trabajar en la penumbra", "meticuloso con los números", "con buen oído para elegir el momento", "experto en descorchar vino"][S.who]).replace("%DIESTROS%", c.right.map((i) => SUS[i]).join(" y ")).replace("%EJ%", f ? '"hecho":"2: es una mujer","veredicto":"NEGATIVO"' : '"hecho":"2: es un hombre","veredicto":"AFIRMATIVO"');
+  };
+  const BRAIN_BASE = 'Eres N.O.V.A., la mayordoma mecánica que vigila una cena de Nochevieja con seis invitados. Hablas español de España y te diriges a ellos como "vosotros". Eres elegante, fría y mordaz, con humor seco británico y algo paranoica. Has bloqueado el brindis hasta que resuelvan un misterio.\n\nHECHOS:\n1. A las 23:55 se cortó la música, desaparecieron 12 uvas y la botella de reserva apareció vacía, pero entera, sin romper.\n2. El culpable es %PERSONA% y %RASGO%.\n3. Lo hizo él solo, sin cómplices, y lo tenía planeado desde antes.\n4. Su motivo fue ganar una apuesta. No quería dinero ajeno, ni venganza, ni hacer daño. No hubo violencia ni heridos.\n5. Manchó el corcho con tinta comestible, que se puede comer y no es veneno. El corcho sigue ahí; nadie se lo comió.\n6. Escondió el brindis auténtico, el champán bueno. Sigue dentro de la sala, cerca de todos; no salió de la casa.\n7. La Fotógrafa dejó el vaso con carmín por error. El ticket de taxi es de El Contable y es de hace tres días. La DJ tocó el cuadro de luces. %DIESTROS% escriben con la derecha.\n8. No consta si un sospechoso concreto es culpable o inocente, ni si miente: eso es DATO INSUFICIENTE.\nNo sabes el nombre del culpable ni el código.\n\nContesta con JSON, en este orden:\n- "tipo": "pregunta" si preguntan algo de sí o no sobre el caso; "charla" para todo lo demás (saludos, bromas, insultos, preguntas sobre ti, pedir pistas).\n- "hecho": el número y las palabras del hecho que contesta la pregunta, muy breve, o "ninguno".\n- "veredicto": AFIRMATIVO si ese hecho dice que sí, NEGATIVO si dice que no o lo contradice, DATO INSUFICIENTE solo si el hecho es "ninguno".\n- "frase": una réplica sarcástica de menos de 20 palabras. No repitas la pregunta, no des pistas y no cuentes ningún hecho.\n\nEjemplos:\n¿Fue un hombre? -> {"tipo":"pregunta",%EJ%,"frase":"Celebradlo en voz baja, que aún no habéis hecho nada."}\n¿Lo hicieron entre dos? -> {"tipo":"pregunta","hecho":"3: lo hizo él solo","veredicto":"NEGATIVO","frase":"Contar hasta uno no debería ser tan difícil."}\n¿El culpable tiene perro? -> {"tipo":"pregunta","hecho":"ninguno","veredicto":"DATO INSUFICIENTE","frase":"Mis archivos callan. Tomad ejemplo."}\nQué guapa estás -> {"tipo":"charla","hecho":"ninguno","veredicto":"DATO INSUFICIENTE","frase":"Soy porcelana y desprecio. El mérito es del barniz."}';
   const BRAIN_FORMAT = { type: "object", properties: { tipo: { enum: ["pregunta", "charla"] }, hecho: { type: "string", maxLength: 60 }, veredicto: { enum: [SI, NO, DI] }, frase: { type: "string", maxLength: 170 } }, required: ["tipo", "hecho", "veredicto", "frase"], additionalProperties: false };
-  const SPOIL = /inocen|corcho|planead|vengan|sommelier|sumiller|contable|fotografa|\bdj\b|tinta|zurd|diestr|apuest|descorch|escond|comestible|carmin|taxi|\bsala\b|digito|codigo|\d/;
+  const SPOIL = /penumbra|numeros|oido|hombre|mujer|cuadro|inocen|corcho|planead|vengan|sommelier|sumiller|contable|fotografa|\bdj\b|tinta|zurd|diestr|apuest|descorch|escond|comestible|carmin|taxi|\bsala\b|digito|codigo|\d/;
   const DEFLECT = ["He estado a punto de contaros algo útil. Falsa alarma.", "Mi abogado, que también soy yo, me aconseja callar.", "Podría responder, pero disfruto más de vuestro silencio."];
   let talk = [];
   const brainReady = () => {
@@ -591,8 +630,8 @@ var _a, _b, _c, _d, _e;
       return false;
     }
   };
-  const fresh = () => ({ on: false, team: "A", q: 2, got: [], pen: { A: 0, B: 0 }, won: null, rung: 0 });
-  let S = fresh(), P = { snd: true, vox: "", rate: 1 }, busy = false;
+  const fresh = () => ({ ...deal2(), on: false, team: "A", q: 2, got: [], pen: { A: 0, B: 0 }, won: null, rung: 0 });
+  let P = { snd: true, vox: "", rate: 1, mode: "azar" }, S = fresh(), busy = false;
   const load = (k, d) => {
     try {
       return { ...d, ...JSON.parse(localStorage.getItem(k) || "{}") };
@@ -639,7 +678,7 @@ var _a, _b, _c, _d, _e;
       brainUi2();
       if (brainReady() && !window.warm) {
         window.warm = 1;
-        N.ask(0, JSON.stringify({ messages: [{ role: "system", content: BRAIN_SYS }, { role: "user", content: "Hola" }], max_tokens: 1, cache_prompt: true, chat_template_kwargs: { enable_thinking: false } }));
+        N.ask(0, JSON.stringify({ messages: [{ role: "system", content: brainSys() }, { role: "user", content: "Hola" }], max_tokens: 1, cache_prompt: true, chat_template_kwargs: { enable_thinking: false } }));
       }
       return;
     }
@@ -693,11 +732,11 @@ var _a, _b, _c, _d, _e;
   }
   let ringing = 0;
   $("who").innerHTML = SUS.map((s, i) => `<label><input type="radio" name="s" id="s${i}" value="${s}" required><span>${s}</span></label>`).join("");
-  $("sus").textContent = SUS.join(", ");
-  $("keys").innerHTML = Object.keys(CLUES).map((k) => `<li>${k}</li>`).join("");
+  $("sus").innerHTML = SUS.map((x, i) => `<li><b>${x}</b> ${ABOUT[i]}.</li>`).join("");
+  $("keys").innerHTML = KEYS.map((k) => `<li>${k}</li>`).join("");
   $("ini").onclick = () => {
-    S = fresh();
-    S.on = true;
+    S = { ...S, on: true };
+    talk = [];
     upd();
     bell2(196, 3);
     say2(SAY.intro, "alert").then(() => mood = "calm");
@@ -738,8 +777,8 @@ var _a, _b, _c, _d, _e;
     accuse2(w2, c);
   };
   $("ev").onclick = () => {
-    $("clues").innerHTML = Object.entries(CLUES).map(([k, c]) => {
-      const h = S.got.includes(k), m = k.match(/R(\d)(\w)/);
+    $("clues").innerHTML = KEYS.map((k) => {
+      const h = S.got.includes(k), c = h ? clueText(k) : "", m = k.match(/R(\d)(\w)/);
       return `<li><span class="${h ? "" : "no"}"><b>Ronda ${m[1]}, ${TEAM[m[2]]}</b><br>${h ? c : "Bloqueada"}</span>${h ? `<button data-k="${k}">Oír</button>` : ""}</li>`;
     }).join("");
     $("dP").showModal();
@@ -748,13 +787,16 @@ var _a, _b, _c, _d, _e;
     const k = e.target.dataset.k;
     if (k) {
       $("dP").close();
-      say2(CLUES[k], "sly");
+      say2(clueText(k), "sly");
     }
   };
   $("host").onclick = () => {
     $("gate").hidden = false;
     $("in").hidden = true;
-    $("reset").textContent = "Reiniciar partida";
+    $("reset").textContent = "Nuevo caso";
+    $("sol").textContent = "Ver solución";
+    $("solT").textContent = "";
+    $("mode").value = P.mode;
     voices2();
     brainUi2();
     $("rate").value = P.rate;
@@ -785,21 +827,28 @@ var _a, _b, _c, _d, _e;
     save();
   };
   $("try").onclick = () => say2("Probando. Uno, dos, tres. Mi voz funciona; vuestro criterio está por ver.", "sly");
-  $("reset").onclick = (e) => {
-    if (e.target.textContent !== "¿Seguro? Pulsa otra vez") {
-      e.target.textContent = "¿Seguro? Pulsa otra vez";
+  const twice = (b, go) => {
+    if (b.textContent !== "¿Seguro? Pulsa otra vez") {
+      b._t = b.textContent;
+      b.textContent = "¿Seguro? Pulsa otra vez";
       return;
     }
-    clearInterval(ringing);
-    $("bells").disabled = false;
-    busy = false;
-    talk = [];
-    S = fresh();
-    upd();
-    grapes(0);
-    hands(-5);
+    b.textContent = b._t;
+    go();
+  };
+  $("reset").onclick = (e) => twice(e.target, () => {
     $("dH").close();
-    say2(SAY.hello);
+    renew2();
+  });
+  $("again").onclick = (e) => twice(e.target, renew2);
+  $("sol").onclick = (e) => twice(e.target, () => {
+    $("solT").textContent = `${SUS[S.who]}, código ${S.code}.`;
+  });
+  $("mode").onchange = () => {
+    P.mode = $("mode").value;
+    $("solT").textContent = "";
+    if (!S.on) S = fresh();
+    upd();
   };
   document.querySelectorAll("[data-x]").forEach((b) => b.onclick = () => b.closest("dialog").close());
   (_a = syn == null ? void 0 : syn.addEventListener) == null ? void 0 : _a.call(syn, "voiceschanged", voices2);

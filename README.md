@@ -2,7 +2,7 @@
 
 Juego de misterio para una cena de Nochevieja: dos equipos, seis claves y una mayordoma de porcelana que habla, se anima y juzga. App Android para móviles Huawei con EMUI o HarmonyOS 4 (Android 9 o posterior, ARM de 64 bits). No necesita servicios de Google.
 
-**Aviso:** el código contiene la solución.
+Cada partida reparte al azar culpable y código. El panel del anfitrión permite volver al caso original.
 
 ## Instalar
 
